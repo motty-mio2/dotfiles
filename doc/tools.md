@@ -8,7 +8,7 @@
 - **プライマリ選択**: 初回セットアップ時に [.chezmoi.toml.tmpl](../.chezmoi.toml.tmpl) でプライマリの `package_manager` を選択します。
   - Windows: `scoop`（既定）または `mise`
   - Linux / macOS: `nix`（既定）または `mise`
-- **`mise` によるフォールバック**: [dot_config/mise/config.toml.tmpl](../dot_config/mise/config.toml.tmpl) では、プライマリに `nix` や `scoop` を選んだ場合でも、**プライマリ側に定義が無い CLI / 開発ツールを自動で `mise` から導入**します。あわせて `npm:` / `pipx:` ツールや一部単体 GitHub バイナリも `mise` が管理します。
+- **`mise` によるフォールバック**: [dot_config/mise/conf.d/](../dot_config/mise/conf.d/)（[config.toml.tmpl](../dot_config/mise/config.toml.tmpl) と連携）では、プライマリに `nix` や `scoop` を選んだ場合でも、**プライマリ側に定義が無い CLI / 開発ツールを自動で `mise` から導入**します。あわせて `npm:` / `pipx:` ツールや一部単体 GitHub バイナリも `mise` が管理します。
 
 ## パッケージマネージャ対応表
 
@@ -27,7 +27,7 @@
 
 [.chezmoidata/dependencies.toml](../.chezmoidata/dependencies.toml) では上記に加えて以下も管理しています。
 
-- **`npm` / `pip`**: [dot_config/mise/config.toml.tmpl](../dot_config/mise/config.toml.tmpl) で `mise`（`npm:` / `pipx:`）から導入（Python ツールは `packages.sh` / `packages.ps1` の `uv tool` 補助関数にも対応）
+- **`npm` / `pip`**: [dot_config/mise/conf.d/](../dot_config/mise/conf.d/)（`tools-npm.toml.tmpl` / `tools-pip.toml.tmpl`）で `mise`（`npm:` / `pipx:`）から導入（Python ツールは `packages.sh` / `packages.ps1` の `uv tool` 補助関数にも対応）
 - **`rustup`**: コンポーネント一覧（`clippy`, `rust-analyzer` 等）を `install-rust-tools` / `Install-rust-Tools` から導入
 - **`gh_extension`**: GitHub CLI 拡張を `install-gh-extension` / `Install-gh-extension` から導入
 

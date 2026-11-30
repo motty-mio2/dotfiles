@@ -1,0 +1,4 @@
+[tools]
+{{- range .dependencies.pip }}
+"pipx:{{ . }}" = "latest"
+{{- end }}
