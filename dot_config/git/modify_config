@@ -1,19 +1,15 @@
-#!/bin/sh
-set -eu
+{{- /* chezmoi:modify-template */ -}}
+{{- /* 現在の ~/.config/git/config が .chezmoi.stdin に渡される。~/.config/git/common の include が無ければ先頭に追加する。 */ -}}
+{{- $include := "~/.config/git/common" -}}
+{{- $pattern := `(?m)^\s*path\s*=\s*~/\.config/git/common\s*$` -}}
+{{- $input := .chezmoi.stdin -}}
+{{- if not (regexMatch $pattern $input) -}}
+[include]
+	path = {{ $include }}
+{{ if $input }}
 
-tmp=$(mktemp)
-trap 'rm -f "$tmp"' EXIT
-cat > "$tmp"
+{{ $input }}{{ end }}
+{{- else -}}
+{{ $input }}
+{{- end -}}
 
-include="~/.config/git/common"
-if command -v git >/dev/null 2>&1 &&
-    ! git config --file "$tmp" --get-all include.path 2>/dev/null | grep -Fxq "$include"; then
-    merged=$(mktemp)
-    {
-        printf '[include]\n\tpath = %s\n\n' "$include"
-        cat "$tmp"
-    } > "$merged"
-    mv "$merged" "$tmp"
-fi
-
-cat "$tmp"
