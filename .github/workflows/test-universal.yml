@@ -38,13 +38,16 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Setup mise
+        uses: jdx/mise-action@v5.4.0
+        with:
+          install: false
+
       - name: Validate mise
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          export PATH="$HOME/.local/bin:$PATH"
-          if ! command -v mise &> /dev/null; then curl https://mise.run | sh; fi
           mise config
           mise tasks validate
           # shellcheck disable=SC2016
