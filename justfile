@@ -31,3 +31,6 @@ lua-check:
 
 lua-fix:
     find . -name "*.lua" -exec stylua {} \;
+
+nix-check *args:
+    ./scripts/check-nix-dryrun.sh {{args}}
