@@ -1,0 +1,16 @@
+[tools]
+{{- $pref_dev := "mise" -}}
+{{- if hasKey . "package_manager" -}}
+  {{- $pref_dev = .package_manager -}}
+{{- else if hasKey . "package_managers" -}}
+  {{- $pref_dev = get .package_managers "dev" | default "mise" -}}
+{{- else if hasKey . "preferred_installer" -}}
+  {{- $pref_dev = get .preferred_installer "dev" | default "mise" -}}
+{{- end -}}
+{{- range $name, $managers := .dependencies.dev }}
+{{-   if hasKey $managers "mise" }}
+{{-     if or (eq $pref_dev "mise") (not (hasKey $managers $pref_dev)) }}
+"{{ get $managers "mise" }}" = "latest"
+{{-     end }}
+{{-   end }}
+{{- end }}

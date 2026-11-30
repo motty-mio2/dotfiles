@@ -1,0 +1,16 @@
+[tools]
+{{- $pref_cli := "mise" -}}
+{{- if hasKey . "package_manager" -}}
+  {{- $pref_cli = .package_manager -}}
+{{- else if hasKey . "package_managers" -}}
+  {{- $pref_cli = get .package_managers "cli" | default "mise" -}}
+{{- else if hasKey . "preferred_installer" -}}
+  {{- $pref_cli = get .preferred_installer "cli" | default "mise" -}}
+{{- end -}}
+{{- range $name, $managers := .dependencies.cli }}
+{{-   if hasKey $managers "mise" }}
+{{-     if or (eq $pref_cli "mise") (not (hasKey $managers $pref_cli)) }}
+"{{ get $managers "mise" }}" = "latest"
+{{-     end }}
+{{-   end }}
+{{- end }}
