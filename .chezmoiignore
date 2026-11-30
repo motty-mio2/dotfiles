@@ -5,6 +5,7 @@ LICENSE
 README.md
 justfile
 nix
+scripts
 tools
 
 {{ if eq .chezmoi.os "windows" }}
