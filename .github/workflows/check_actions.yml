@@ -4,16 +4,21 @@ on:
     paths:
       - ".github/workflows/**.yml"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   actions:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: extractions/setup-just@v4.0.0
+      - uses: step-security/setup-just@v4.0.0
       - name: Install jactionlint
         shell: bash
         env:

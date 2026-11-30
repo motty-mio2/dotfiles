@@ -8,15 +8,20 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   shellscript:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: mfinelli/setup-shfmt@v4.0.1
-      - uses: extractions/setup-just@v4.0.0
+      - uses: step-security/setup-just@v4.0.0
 
       - name: Do Check
         run: |

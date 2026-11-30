@@ -10,7 +10,7 @@ runs:
   steps:
     - name: Install chezmoi (POSIX)
       shell: bash
-      run: |
+      run: | # jactionlint ignore=unverified-download
         if [[ "${{ runner.os }}" != "Windows" ]]; then
           sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
         fi

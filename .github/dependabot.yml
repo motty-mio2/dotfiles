@@ -12,3 +12,5 @@ updates:
       day: "saturday"
       time: "07:00"
       timezone: "Asia/Tokyo"
+    cooldown:
+      default-days: 7
