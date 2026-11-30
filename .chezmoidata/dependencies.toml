@@ -84,7 +84,8 @@ less = { scoop = "less", apt = "less" }
 nano = { scoop = "nano", apt = "nano", aur = "nano" }
 neovim = { scoop = "neovim", aur = "neovim", nix = "neovim", mise = "github:neovim/neovim" }
 oh-my-posh = { scoop = "oh-my-posh", aur = "oh-my-posh-bin", nix = "oh-my-posh", mise = "oh-my-posh" }
-opencode = { scoop = "opencode", nix = "opencode", mise = "github:anomalyco/opencode" }
+# Nix ではキャッシュ提供前のビルドフォールバックが頻発するため、mise のみを使用
+opencode = { scoop = "opencode", mise = "github:anomalyco/opencode" }
 ripgrep = { scoop = "ripgrep", apt = "ripgrep", nix = "ripgrep", mise = "github:BurntSushi/ripgrep" }
 starship = { scoop = "starship", aur = "starship", nix = "starship", mise = "github:starship/starship" }
 tombi = { scoop = "tombi", aur = "tombi", nix = "tombi", mise = "github:tombi-toml/tombi" }
@@ -112,7 +113,8 @@ clang-tidy = { apt = "clang-tidy" }
 clangd = { scoop = "llvm", apt = "clangd" }
 copilot-language-server = { mise = "github:github/copilot-language-server-release" }
 docker-language-server = { aur = "docker-language-server", nix = "docker-language-server", mise = "github:docker/docker-language-server" }
-hadolint = { scoop = "hadolint", nix = "hadolint" }
+# Nix では Cabal 依存関係不整合によりビルドが壊れるため、mise を使用
+hadolint = { scoop = "hadolint", mise = "hadolint" }
 jactionlint = { mise = "jactionlint" }
 just-lsp = { nix = "just-lsp", mise = "github:terror/just-lsp" }
 lld = { apt = "lld" }
