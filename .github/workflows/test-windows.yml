@@ -36,6 +36,7 @@ jobs:
   validate-scoop:
     name: Validate (Scoop)
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -88,6 +89,7 @@ jobs:
   validate-winget:
     name: Validate (WinGet)
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -111,6 +113,7 @@ jobs:
   validate-mise-tasks:
     name: Validate (mise tasks)
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1

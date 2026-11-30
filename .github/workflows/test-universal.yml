@@ -26,6 +26,7 @@ jobs:
   validate-mise:
     name: Validate (mise)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -58,6 +59,7 @@ jobs:
   validate-npm:
     name: Validate (npm)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -85,6 +87,7 @@ jobs:
   validate-pip:
     name: Validate (pip)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
