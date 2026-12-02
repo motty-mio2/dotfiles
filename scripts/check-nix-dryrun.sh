@@ -90,9 +90,9 @@ if [[ "$QUIET" = false ]]; then
 fi
 
 NEEDS_BUILD_PKGS=()
-declare -A DRVS_BY_PKG
+NEEDS_BUILD_DRVS=()
 ERROR_PKGS=()
-declare -A ERROR_MSG_BY_PKG
+ERROR_MSGS=()
 CACHED_COUNT=0
 
 NIX_EXTRA_ARGS=()
@@ -113,10 +113,10 @@ for pkg in "${PKGS[@]}"; do
 
 	if [[ $status -ne 0 ]]; then
 		ERROR_PKGS+=("$pkg")
-		ERROR_MSG_BY_PKG["$pkg"]="$output"
+		ERROR_MSGS+=("$output")
 	elif [[ "$output" == *"will be built:"* ]]; then
 		NEEDS_BUILD_PKGS+=("$pkg")
-		DRVS_BY_PKG["$pkg"]="$output"
+		NEEDS_BUILD_DRVS+=("$output")
 	else
 		CACHED_COUNT=$((CACHED_COUNT + 1))
 	fi
@@ -135,11 +135,10 @@ if [[ ${#NEEDS_BUILD_PKGS[@]} -gt 0 ]]; then
 	EXIT_CODE=1
 	echo ""
 	echo ":: The following packages have no binary cache and require local build:"
-	for pkg in "${NEEDS_BUILD_PKGS[@]}"; do
-		echo "  - $pkg"
+	for i in "${!NEEDS_BUILD_PKGS[@]}"; do
+		echo "  - ${NEEDS_BUILD_PKGS[$i]}"
 		if [[ "$VERBOSE" = true ]]; then
-			# shellcheck disable=SC2001
-			echo "${DRVS_BY_PKG[$pkg]}" | sed 's/^/      /'
+			echo "${NEEDS_BUILD_DRVS[$i]}" | sed 's/^/      /'
 		fi
 	done
 fi
@@ -148,11 +147,10 @@ if [[ ${#ERROR_PKGS[@]} -gt 0 ]]; then
 	EXIT_CODE=1
 	echo ""
 	echo ":: The following packages failed evaluation or dry-run:"
-	for pkg in "${ERROR_PKGS[@]}"; do
-		echo "  - $pkg"
+	for i in "${!ERROR_PKGS[@]}"; do
+		echo "  - ${ERROR_PKGS[$i]}"
 		if [[ "$VERBOSE" = true ]]; then
-			# shellcheck disable=SC2001
-			echo "${ERROR_MSG_BY_PKG[$pkg]}" | sed 's/^/      /'
+			echo "${ERROR_MSGS[$i]}" | sed 's/^/      /'
 		fi
 	done
 fi
