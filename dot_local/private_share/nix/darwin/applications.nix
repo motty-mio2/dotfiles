@@ -13,7 +13,6 @@
     pkgs.git-lfs
     pkgs.discord
     pkgs.libreoffice-bin
-    pkgs.notion-app
     pkgs.obsidian
     pkgs.slack
     pkgs.tree

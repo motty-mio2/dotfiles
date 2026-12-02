@@ -9,7 +9,7 @@ alias pupdate='sudo pacman -Syu'
 alias supdate='sudo snap refresh'
 alias yupdate='yay -Syu'
 alias zupdate='sudo zypper ref && sudo zypper update -y'
-alias rupdate='sudo darwin-rebuild switch --flake $HOME/.local/share/nix/darwin'
+alias rupdate='sudo darwin-rebuild switch --flake $HOME/.local/share/nix/darwin#mac'
 
 mupdate() {
 	header=""

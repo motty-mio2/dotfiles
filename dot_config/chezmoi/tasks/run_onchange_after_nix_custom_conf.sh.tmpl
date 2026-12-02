@@ -1,0 +1,16 @@
+{{- if or (eq .chezmoi.os "darwin") (eq .chezmoi.os "linux") -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+# hash: {{ include "dot_local/private_share/nix/nix.custom.conf" | sha256sum }}
+SRC="$HOME/.local/share/nix/nix.custom.conf"
+DEST="/etc/nix/nix.custom.conf"
+NIX_CONF="/etc/nix/nix.conf"
+
+if [ -d /etc/nix ] && [ -f "$SRC" ]; then
+	sudo install -m 644 -o root "$SRC" "$DEST"
+	if [ -f "$NIX_CONF" ] && ! grep -qE '^[[:space:]]*!include[[:space:]]+(/etc/nix/)?nix\.custom\.conf' "$NIX_CONF"; then
+		printf '\n!include nix.custom.conf\n' | sudo tee -a "$NIX_CONF" >/dev/null
+	fi
+fi
+{{- end -}}

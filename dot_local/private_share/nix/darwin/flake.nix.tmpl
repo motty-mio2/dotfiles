@@ -20,7 +20,7 @@
       pkgs = nixpkgs.legacyPackages.${system};
     in
     {
-      darwinConfigurations."yuzanoMacBook-Pro" = nix-darwin.lib.darwinSystem {
+      darwinConfigurations."mac" = nix-darwin.lib.darwinSystem {
         modules = [
           ./configuration.nix
           ./applications.nix
