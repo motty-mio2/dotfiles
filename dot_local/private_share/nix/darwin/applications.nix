@@ -11,10 +11,6 @@
     pkgs.docker
     pkgs.git
     pkgs.git-lfs
-    pkgs.discord
-    pkgs.libreoffice-bin
-    pkgs.obsidian
-    pkgs.slack
     pkgs.tree
   ];
 
@@ -27,7 +23,6 @@
     casks = [
       "azookey"
       "bambu-studio"
-      "kitty"
       "ghostty"
       "zed"
       "wezterm"
@@ -39,6 +34,10 @@
       "karabiner-elements"
       "google-chrome"
       "firefox"
+      "discord"
+      "libreoffice"
+      "obsidian"
+      "slack"
     ];
     masApps = {
       Bitwarden = 1352778147;
