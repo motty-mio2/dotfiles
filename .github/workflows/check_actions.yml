@@ -7,6 +7,7 @@ on:
       - ".github/jactionlint.yaml"
       - "justfile"
       - "mise.toml"
+      - "mise.lock"
 
 permissions:
   contents: read

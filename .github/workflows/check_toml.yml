@@ -5,6 +5,7 @@ on:
       - "**.toml"
       - ".github/workflows/check_toml.yml"
       - "justfile"
+      - "mise.lock"
 
 permissions:
   contents: read

@@ -6,6 +6,7 @@ on:
       - ".github/workflows/check_lua.yml"
       - "justfile"
       - "mise.toml"
+      - "mise.lock"
 
 permissions:
   contents: read
