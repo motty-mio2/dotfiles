@@ -15,6 +15,8 @@ workflows:
     '.github/workflows/check_toml.yml':
         - 'actions/checkout@v7.0.1'
         - 'jdx/mise-action@v5.4.0'
+    '.github/workflows/test-apply.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/test-linux.yml':
         - 'actions/checkout@v7.0.1'
         - 'nixbuild/nix-quick-install-action@v36'
