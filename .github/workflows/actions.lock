@@ -5,18 +5,16 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/check_actions.yml':
         - 'actions/checkout@v7.0.1'
-        - 'step-security/setup-just@v4.0.0'
+        - 'jdx/mise-action@v5.4.0'
     '.github/workflows/check_lua.yml':
         - 'actions/checkout@v7.0.1'
-        - 'johnnymorganz/stylua-action@v5.0.0'
+        - 'jdx/mise-action@v5.4.0'
     '.github/workflows/check_shellscript.yml':
         - 'actions/checkout@v7.0.1'
-        - 'mfinelli/setup-shfmt@v4.0.1'
-        - 'step-security/setup-just@v4.0.0'
+        - 'jdx/mise-action@v5.4.0'
     '.github/workflows/check_toml.yml':
         - 'actions/checkout@v7.0.1'
-        - 'step-security/setup-just@v4.0.0'
-        - 'tombi-toml/setup-tombi@v1.11.3'
+        - 'jdx/mise-action@v5.4.0'
     '.github/workflows/test-apply.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/test-linux.yml':
@@ -48,16 +46,6 @@ dependencies:
         commit: 'sha1-3277a0f272901982804abc53abd93520db809be4'
         owner_id: 216188
         repo_id: 738284564
-    'johnnymorganz/stylua-action@v5.0.0':
-        ref: 'v5.0.0'
-        commit: 'sha1-76fd70c03e6340ceaf673366712db9b20560b402'
-        owner_id: 19635171
-        repo_id: 366488751
-    'mfinelli/setup-shfmt@v4.0.1':
-        ref: 'v4.0.1'
-        commit: 'sha1-a25fda4c1fe115aec0f85e04126610841bc3141d'
-        owner_id: 3173946
-        repo_id: 403684074
     'minorusekine/setup-scoop@v5.0.1':
         ref: 'v5.0.1'
         commit: 'sha1-f1cc59be496ed3a1801a5f64efe5c60ba3d6bb75'
@@ -68,20 +56,3 @@ dependencies:
         commit: 'sha1-e0ea8f6061c766e5c1d927cea8be769a1c5108a9'
         owner_id: 60610456
         repo_id: 296639338
-    'step-security/setup-crate@9500d8774116de545ce5b436a736c19853d9efbe':
-        ref: 'v2.0.1'
-        commit: 'sha1-9500d8774116de545ce5b436a736c19853d9efbe'
-        owner_id: 88700172
-        repo_id: 1090032029
-    'step-security/setup-just@v4.0.0':
-        ref: 'v4.0.0'
-        commit: 'sha1-b16d66ace2231aad844f0b18a0dc925373b95d7c'
-        owner_id: 88700172
-        repo_id: 1090029072
-        uses:
-            - 'step-security/setup-crate@9500d8774116de545ce5b436a736c19853d9efbe'
-    'tombi-toml/setup-tombi@v1.11.3':
-        ref: 'v1.11.3'
-        commit: 'sha1-7417bd6e820cf0d4f89d77b48d13ba5d060435bf'
-        owner_id: 192336641
-        repo_id: 980084562

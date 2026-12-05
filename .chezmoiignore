@@ -4,6 +4,8 @@ AGENTS.md
 LICENSE
 README.md
 justfile
+mise.toml
+mise.lock
 nix
 scripts
 tools
