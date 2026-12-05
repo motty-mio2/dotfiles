@@ -1,0 +1,7 @@
+[tools]
+jactionlint = "latest"
+just = "latest"
+shellcheck = "latest"
+shfmt = "latest"
+stylua = "latest"
+tombi = "latest"

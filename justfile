@@ -27,7 +27,7 @@ toml-format:
     find . \( -name "*.toml" \) -exec tombi lint {} \; -exec tombi format {} \;
 
 lua-check:
-    find . -name "*.lua" -exec stylua -c {} \;
+    stylua --check .
 
 lua-fix:
     find . -name "*.lua" -exec stylua {} \;

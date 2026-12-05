@@ -3,6 +3,11 @@ on:
     types: [opened, synchronize]
     paths:
       - ".github/workflows/**.yml"
+      - "justfile"
+      - "mise.toml"
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -12,19 +17,13 @@ jobs:
   actions:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: step-security/setup-just@v4.0.0
-      - name: Install jactionlint
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release download --repo jdx/jactionlint --pattern "*linux_amd64.tar.gz" --output - | sudo tar -xz -C /usr/local/bin jactionlint
+      - uses: jdx/mise-action@v5.4.0
+        with:
+          install_args: just jactionlint
       - name: Run jactionlint
         shell: bash
         run: |
