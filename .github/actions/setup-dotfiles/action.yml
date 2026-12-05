@@ -4,6 +4,10 @@ inputs:
   github_token:
     description: 'GitHub Token'
     required: true
+  install_scoop:
+    description: 'Install Scoop on Windows after applying dotfiles'
+    required: false
+    default: 'true'
 
 runs:
   using: "composite"
@@ -36,14 +40,17 @@ runs:
       shell: pwsh
       env:
         GITHUB_TOKEN: ${{ inputs.github_token }}
+        INSTALL_SCOOP: ${{ inputs.install_scoop }}
       run: |
         if ("${{ runner.os }}" -eq "Windows") {
           $Env:PATH = "$HOME\.local\bin;$Env:PATH"
           & "$HOME\.local\bin\chezmoi.exe" init --apply --promptDefaults -S .
           if ($LASTEXITCODE -ne 0) { throw "chezmoi init --apply failed" }
-          $Env:PATH = "$HOME\scoop\shims;$Env:PATH"
-          # The full profile returns early for non-interactive shells, so load
-          # the setup helpers needed by CI directly.
-          . "$HOME\.config\powershell\conf\devenv.ps1"
-          Install-Scoop
+          if ($Env:INSTALL_SCOOP -eq "true") {
+            $Env:PATH = "$HOME\scoop\shims;$Env:PATH"
+            # The full profile returns early for non-interactive shells, so load
+            # the setup helpers needed by CI directly.
+            . "$HOME\.config\powershell\conf\devenv.ps1"
+            Install-Scoop
+          }
         }

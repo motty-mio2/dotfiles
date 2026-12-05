@@ -101,5 +101,7 @@ hl.bind(
 )
 hl.bind(
 	"CTRL + PRINT",
-	hl.dsp.exec_cmd('pkill -INT wf-recorder || { g=$(slurp) && wf-recorder -g "$g" -f ' .. sr_dir .. "/" .. ss_name .. ".mp4; }")
+	hl.dsp.exec_cmd(
+		'pkill -INT wf-recorder || { g=$(slurp) && wf-recorder -g "$g" -f ' .. sr_dir .. "/" .. ss_name .. ".mp4; }"
+	)
 )
