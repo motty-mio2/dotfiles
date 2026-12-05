@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - '.github/workflows/test-universal.yml'
+      - '.github/actions/setup-dotfiles/**'
       - '.chezmoidata/dependencies.toml'
       - 'dot_config/mise/**'
   pull_request:
@@ -13,6 +14,7 @@ on:
       - main
     paths:
       - '.github/workflows/test-universal.yml'
+      - '.github/actions/setup-dotfiles/**'
       - '.chezmoidata/dependencies.toml'
       - 'dot_config/mise/**'
 permissions:

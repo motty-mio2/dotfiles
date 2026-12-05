@@ -3,6 +3,8 @@ on:
     types: [opened, synchronize]
     paths:
       - ".github/workflows/**.yml"
+      - ".github/actions/**"
+      - ".github/jactionlint.yaml"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}

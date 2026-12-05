@@ -6,11 +6,11 @@ on:
       - main
     paths:
       - '.github/workflows/test-windows.yml'
+      - '.github/actions/setup-dotfiles/**'
       - '.chezmoidata/dependencies.toml'
-      - '.chezmoitemplates/**'
+      - '.chezmoitemplates/mise_tasks_pwsh.tmpl'
       - 'dot_config/mise/**'
-      - 'dot_config/powershell/**'
-      - 'dot_config/shell/**'
+      - 'dot_config/powershell/conf/devenv.ps1'
       - 'dot_config/winget/**'
       - 'dot_config/scoop/**'
   pull_request:
@@ -18,11 +18,11 @@ on:
       - main
     paths:
       - '.github/workflows/test-windows.yml'
+      - '.github/actions/setup-dotfiles/**'
       - '.chezmoidata/dependencies.toml'
-      - '.chezmoitemplates/**'
+      - '.chezmoitemplates/mise_tasks_pwsh.tmpl'
       - 'dot_config/mise/**'
-      - 'dot_config/powershell/**'
-      - 'dot_config/shell/**'
+      - 'dot_config/powershell/conf/devenv.ps1'
       - 'dot_config/winget/**'
       - 'dot_config/scoop/**'
 permissions:
@@ -100,6 +100,7 @@ jobs:
         uses: $/.github/actions/setup-dotfiles
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          install_scoop: 'false'
 
       - name: Validate WinGet
         shell: pwsh
