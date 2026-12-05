@@ -17,6 +17,8 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'step-security/setup-just@v4.0.0'
         - 'tombi-toml/setup-tombi@v1.11.3'
+    '.github/workflows/test-apply.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/test-linux.yml':
         - 'actions/checkout@v7.0.1'
         - 'nixbuild/nix-quick-install-action@v36'
