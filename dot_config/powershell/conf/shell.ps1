@@ -110,7 +110,7 @@ function lx {
 }
 
 function paste {
-    powershell.exe -command "[Console]::OutputEncoding = [System.Text.Encoding]::GetEncoding('utf-8');Get-Clipboard"
+    Get-Clipboard
 }
 
 function bwx {

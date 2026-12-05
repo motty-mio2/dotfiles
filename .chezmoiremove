@@ -34,3 +34,7 @@
 .android
 # ANSIBLE_HOME
 .ansible
+
+# Windows PowerShell 5.1 (powershell.exe) サポート終了により不要
+Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1
+Documents/WindowsPowerShell/profile.ps1

@@ -1,5 +1,5 @@
 {{- if eq .chezmoi.os "windows" -}}
-# 1. レジストリで無効化
+# 1. Disable App Execution Aliases in the registry
 $basePath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\AppModel\SystemAppData\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\Aliases"
 New-Item -Path $basePath -Force | Out-Null
 foreach ($name in @("python.exe", "python3.exe")) {
@@ -7,7 +7,7 @@ foreach ($name in @("python.exe", "python3.exe")) {
     New-ItemProperty -Path "$basePath\$name" -Name "State" -Value 0 -PropertyType DWord -Force | Out-Null
 }
 
-# 2. 残っているエイリアス実体を削除
+# 2. Remove remaining alias shims
 $appsPath = "$env:LOCALAPPDATA\Microsoft\WindowsApps"
 Remove-Item -Path "$appsPath\python.exe" -Force -ErrorAction SilentlyContinue
 Remove-Item -Path "$appsPath\python3.exe" -Force -ErrorAction SilentlyContinue

@@ -16,7 +16,7 @@ Unix（Bash / Zsh）と Windows（PowerShell）のシェル設定ファイルの
 - **Unix 共通**: `~/.config/shell`（[dot_config/shell/](../dot_config/shell/)）
 - **Bash**: `~/.bash_profile` / `~/.bashrc` / `~/.bash_logout` / `~/.config/bash/plugins`
 - **Zsh**: `~/.zshenv`（`ZDOTDIR=~/.config/zsh`）配下の `.zprofile` / `.zshrc` / `.zlogout` / `plugins/`
-- **Windows (PowerShell)**: `~/.config/powershell`（[dot_config/powershell/](../dot_config/powershell/)）
+- **Windows (PowerShell 7 / `pwsh`)**: `~/.config/powershell`（[dot_config/powershell/](../dot_config/powershell/)）。Windows PowerShell 5.1（`powershell.exe`）は非サポート。
 
 ## ファイル一覧
 

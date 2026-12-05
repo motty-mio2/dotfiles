@@ -1,3 +1,9 @@
-{{ if lookPath "wt" }}
+{{- if eq .chezmoi.os "windows" }}
+{{- if and (lookPath "git-wt") (lookPath "pwsh") }}
+{{ output "pwsh" "-NoProfile" "-Command" "$env:COMPLETE='powershell'; git-wt" }}
+{{- end }}
+{{- else }}
+{{- if lookPath "wt" }}
 {{ output "sh" "-c" "COMPLETE=powershell wt" }}
-{{ end }}
+{{- end }}
+{{- end }}

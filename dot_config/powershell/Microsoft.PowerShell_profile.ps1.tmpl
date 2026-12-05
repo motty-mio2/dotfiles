@@ -85,11 +85,19 @@ if (Get-Command zoxide -ErrorAction SilentlyContinue) {
 {{ end }}
 
 # wt (Worktrunk)
+{{- if eq .chezmoi.os "windows" }}
+{{ if lookPath "git-wt" }}
+if (Get-Command git-wt -ErrorAction SilentlyContinue) {
+{{      output "git-wt" "config" "shell" "init" "powershell" "--cmd=git-wt" }}
+}
+{{ end }}
+{{- else }}
 {{ if lookPath "wt" }}
 if (Get-Command wt -ErrorAction SilentlyContinue) {
 {{      output "wt" "config" "shell" "init" "powershell" }}
 }
 {{ end }}
+{{- end }}
 
 # copilot
 {{ if lookPath "copilot" }}
