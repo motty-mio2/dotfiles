@@ -38,3 +38,7 @@
 # Windows PowerShell 5.1 (powershell.exe) サポート終了により不要
 Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1
 Documents/WindowsPowerShell/profile.ps1
+
+# kwallet は gnome-keyring に一本化して削除、nm-applet はパッケージ未導入のため不要
+.config/systemd/user/kwalletd5.service
+.config/systemd/user/nm-applet.service
