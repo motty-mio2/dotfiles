@@ -34,6 +34,7 @@ gh_extension = [
   "github/gh-actions-lock",
   "github/gh-stack",
   "GitHubSecurityLab/gh-secure",
+  "motty-mio2/gh-otui",
   "orangain/gh-pr-graph",
   "vanilla-bar/gh-issue-graph",
 ]
