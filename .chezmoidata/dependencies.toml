@@ -33,6 +33,7 @@ gh_extension = [
   "dlvhdr/gh-dash",
   "github/gh-actions-lock",
   "github/gh-stack",
+  "GitHubSecurityLab/gh-secure",
   "orangain/gh-pr-graph",
   "vanilla-bar/gh-issue-graph",
 ]
