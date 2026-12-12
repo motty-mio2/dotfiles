@@ -41,7 +41,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup mise
-        uses: jdx/mise-action@v5.4.0
+        uses: jdx/mise-action@v5.5.0
         with:
           install: false
 
