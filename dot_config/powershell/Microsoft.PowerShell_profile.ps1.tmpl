@@ -67,23 +67,6 @@ $env:EDITOR = "vim"
 {{- end }}
 $env:VISUAL = $env:EDITOR
 
-# zoxide
-{{ if lookPath "zoxide" }}
-if (Get-Command zoxide -ErrorAction SilentlyContinue) {
-{{      output "zoxide" "init" "powershell" }}
-    Remove-Item Alias:cd -Force -ErrorAction SilentlyContinue
-    function global:cd { __zoxide_z @args }
-    function global:c { __zoxide_z @args }
-    function global:cz { __zoxide_zi @args }
-    function global:zode {
-        $target = zoxide query -i
-        if ($target) {
-            code $target
-        }
-    }
-}
-{{ end }}
-
 # wt (Worktrunk)
 {{- if eq .chezmoi.os "windows" }}
 {{ if lookPath "git-wt" }}
@@ -124,6 +107,23 @@ foreach ($subdir in "conf", "completion") {
         }
     }
 }
+
+# zoxide (must be initialized after Starship in conf/prompt.ps1 so prompt hook is not overwritten)
+{{ if lookPath "zoxide" }}
+if (Get-Command zoxide -ErrorAction SilentlyContinue) {
+{{      output "zoxide" "init" "powershell" }}
+    Remove-Item Alias:cd -Force -ErrorAction SilentlyContinue
+    function global:cd { __zoxide_z @args }
+    function global:c { __zoxide_z @args }
+    function global:cz { __zoxide_zi @args }
+    function global:zode {
+        $target = zoxide query -i
+        if ($target) {
+            code $target
+        }
+    }
+}
+{{ end }}
 
 # mise tasks (entrypoints generated from dot_config/mise/tasks/tasks.toml)
 {{ if lookPath "mise" }}
