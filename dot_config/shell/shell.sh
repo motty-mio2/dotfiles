@@ -25,13 +25,31 @@ mkcd() {
 }
 
 bwx() {
-	local session
+	local status_json session
 
-	if [ -n "${BW_SESSION:-}" ] && bw status --session "$BW_SESSION" 2>/dev/null | grep -Eq '"status"[[:space:]]*:[[:space:]]*"unlocked"'; then
-		return 0
+	if ! command -v bw >/dev/null 2>&1; then
+		echo "bw not found" >&2
+		return 1
 	fi
 
-	session=$(bw unlock --raw) || return
+	if [ -n "${BW_SESSION:-}" ]; then
+		status_json=$(bw status --session "$BW_SESSION" 2>/dev/null) || status_json=""
+	else
+		status_json=$(bw status 2>/dev/null) || status_json=""
+	fi
+
+	case "$status_json" in
+	*'"status":"unlocked"'* | *'"status": "unlocked"'*)
+		return 0
+		;;
+	*'"status":"unauthenticated"'* | *'"status": "unauthenticated"'*)
+		session=$(bw login --raw) || return
+		;;
+	*)
+		session=$(bw unlock --raw) || return
+		;;
+	esac
+
 	export BW_SESSION="$session"
 }
 
