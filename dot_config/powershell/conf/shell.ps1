@@ -119,20 +119,30 @@ function bwx {
         return
     }
 
+    $statusArgs = @('status')
     if ($env:BW_SESSION) {
-        try {
-            $status = bw status --session $env:BW_SESSION 2>$null | ConvertFrom-Json
-            if ($LASTEXITCODE -eq 0 -and $status.status -eq "unlocked") {
-                return
-            }
-        } catch {
-            #
-        }
+        $statusArgs += @('--session', $env:BW_SESSION)
     }
 
-    $session = bw unlock --raw
+    $status = $null
+    try {
+        $status = & bw @statusArgs 2>$null | ConvertFrom-Json
+    } catch {
+        #
+    }
+
+    if ($LASTEXITCODE -eq 0 -and $status -and $status.status -eq "unlocked") {
+        return
+    }
+
+    if ($status -and $status.status -eq "unauthenticated") {
+        $session = bw login --raw
+    } else {
+        $session = bw unlock --raw
+    }
+
     if ($LASTEXITCODE -ne 0 -or -not $session) {
-        Write-Error "bw unlock failed"
+        Write-Error "bw auth failed"
         return
     }
     $env:BW_SESSION = "$session".Trim()
