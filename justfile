@@ -4,7 +4,7 @@ default:
     @echo "{{GREETING}}"
 
 actions:
-    jactionlint
+    arbitre
 
 shell-de-template:
     find . -name "*.sh.tmpl" -exec sed -i '/{{"{{"}}/s/^/# /' {} \;
