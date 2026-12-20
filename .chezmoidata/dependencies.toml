@@ -105,6 +105,7 @@ zoxide = { aur = "zoxide", nix = "zoxide", scoop = "zoxide", mise = "github:ajee
 zsh = { apt = "zsh", aur = "zsh" }
 
 [dependencies.dev]
+arbitre = { mise = "arbitre" }
 # Bubblewrapでエラーが起こるため、arduino-cliはNixでは使用しない
 arduino-cli = { scoop = "arduino-cli", mise = "github:arduino/arduino-cli" }
 arduino-language-server = { nix = "arduino-language-server", mise = "github:arduino/arduino-language-server" }
@@ -116,7 +117,6 @@ copilot-language-server = { mise = "github:github/copilot-language-server-releas
 docker-language-server = { aur = "docker-language-server", nix = "docker-language-server", mise = "github:docker/docker-language-server" }
 # Nix では Cabal 依存関係不整合によりビルドが壊れるため、mise を使用
 hadolint = { scoop = "hadolint", mise = "hadolint" }
-jactionlint = { mise = "jactionlint" }
 just-lsp = { nix = "just-lsp", mise = "github:terror/just-lsp" }
 lld = { apt = "lld" }
 lua-language-server = { scoop = "lua-language-server", nix = "lua-language-server", mise = "github:LuaLS/lua-language-server" }

@@ -4,7 +4,7 @@ on:
     paths:
       - ".github/workflows/**.yml"
       - ".github/actions/**"
-      - ".github/jactionlint.yaml"
+      - ".github/arbitre.yaml"
       - "justfile"
       - "mise.toml"
       - "mise.lock"
@@ -26,8 +26,8 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@v5.6.0
         with:
-          install_args: just jactionlint
-      - name: Run jactionlint
+          install_args: just arbitre
+      - name: Run arbitre
         shell: bash
         run: |
           just actions
