@@ -22,7 +22,6 @@ npm = [
   "@tailwindcss/language-server",
   "bash-language-server",
   "ccusage",
-  "difit",
   "neovim",
   "semver",
   "typescript-language-server",
