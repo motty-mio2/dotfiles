@@ -11,7 +11,7 @@ ExecStart={{ lookPath "kanata_linux_x64" }} --port 7070
 {{ end -}}
 ExecStop=/bin/kill ${MAINPID}
 Restart=always
-RestartSec=3
+RestartSec=0.2
 
 [Install]
 WantedBy=default.target
