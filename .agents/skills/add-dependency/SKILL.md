@@ -78,13 +78,12 @@ Prioritize finding packages in this order: `scoop`, `nix` > `apt`, `aur` > `mise
   - Key: `aur = "<pkg_name>"` (e.g., `aur = "bat"`, `aur = "oh-my-posh-bin"`)
 
 - **Mise (GitHub Release Binary / Core Plugin)**:
-  - Check if the tool is supported by mise core/plugins or distributed via GitHub releases as precompiled binaries.
-  - If hosted on GitHub with binary releases: `github:<owner>/<repo>`
-  - If supported by a mise plugin/shortname: `<plugin_name>` (e.g. `uv`, `deno`, `usage`)
+  - **Prefer repository-qualified format** (`github:<owner>/<repo>`, or `gitlab:<owner>/<repo>`, etc.) over bare mise shortcuts (e.g. use `github:casey/just` instead of `just`).
+  - Only fall back to a mise shortcut/plugin name (`<tool-name>`) when precompiled binaries are not distributed via GitHub/GitLab Releases, or when a monorepo / multi-binary release prevents `github:<owner>/<repo>` from resolving the right asset.
   - Queries:
     - `site:github.com <tool-name> releases`
     - `site:mise.jdx.dev plugins <tool-name>`
-  - Key: `mise = "github:<owner>/<repo>"` or `mise = "<tool-name>"`
+  - Key: `mise = "github:<owner>/<repo>"` (or `mise = "<tool-name>"` only when repository format cannot be used)
 
 ### 2. Desktop Applications (`dependencies.desktop`)
 

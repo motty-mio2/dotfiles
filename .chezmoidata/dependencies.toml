@@ -44,7 +44,7 @@ motty = "https://github.com/motty-mio2/scoop-bucket"
 
 [dependencies.cli]
 act = { aur = "act", nix = "act", mise = "github:nektos/act" }
-antigravity-cli = { mise = "antigravity-cli" }
+antigravity-cli = { mise = "github:google-antigravity/antigravity-cli" }
 apm = { aur = "apm-bin", mise = "github:microsoft/apm" }
 bat = { scoop = "bat", apt = "bat", aur = "bat", nix = "bat", mise = "github:sharkdp/bat" }
 bw = { scoop = "bitwarden", aur = "bitwarden-cli", nix = "bitwarden-cli", mise = "bitwarden" }
@@ -53,12 +53,12 @@ bws = { scoop = "bitwarden-secrets-manager-cli", mise = "bitwarden-secrets-manag
 byobu = { apt = "byobu", aur = "byobu" }
 carapace = { scoop = "carapace-bin" }
 chezmoi = { scoop = "chezmoi", aur = "chezmoi", nix = "chezmoi", mise = "github:twpayne/chezmoi" }
-claude = { mise = "claude" }
+claude = { mise = "github:anthropics/claude-code" }
 cloudflared = { scoop = "cloudflared", aur = "cloudflared", nix = "cloudflared", mise = "github:cloudflare/cloudflared" }
 codex = { scoop = "codex", aur = "openai-codex-bin", mise = "codex" }
 curl = { scoop = "curl", apt = "curl", aur = "curl", nix = "curl" }
 delta = { scoop = "delta", apt = "git-delta", aur = "git-delta", nix = "delta", mise = "github:dandavison/delta" }
-deno = { scoop = "deno", nix = "deno", mise = "deno" }
+deno = { scoop = "deno", nix = "deno", mise = "github:denoland/deno" }
 distrobox = { aur = "distrobox", nix = "distrobox" }
 eza = { scoop = "eza", nix = "eza", mise = "github:eza-community/eza" }
 fd = { scoop = "fd", apt = "fd-find", aur = "fd", nix = "fd", mise = "github:sharkdp/fd" }
@@ -84,7 +84,7 @@ leaf = { mise = "github:rivolink/leaf" }
 less = { scoop = "less", apt = "less" }
 nano = { scoop = "nano", apt = "nano", aur = "nano" }
 neovim = { scoop = "neovim", aur = "neovim", nix = "neovim", mise = "github:neovim/neovim" }
-oh-my-posh = { scoop = "oh-my-posh", aur = "oh-my-posh-bin", nix = "oh-my-posh", mise = "oh-my-posh" }
+oh-my-posh = { scoop = "oh-my-posh", aur = "oh-my-posh-bin", nix = "oh-my-posh", mise = "github:JanDeDobbeleer/oh-my-posh" }
 # Nix ではキャッシュ提供前のビルドフォールバックが頻発するため、mise のみを使用
 opencode = { scoop = "opencode", mise = "github:anomalyco/opencode" }
 ripgrep = { scoop = "ripgrep", apt = "ripgrep", nix = "ripgrep", mise = "github:BurntSushi/ripgrep" }
@@ -92,42 +92,42 @@ starship = { scoop = "starship", aur = "starship", nix = "starship", mise = "git
 tombi = { scoop = "tombi", aur = "tombi", nix = "tombi", mise = "github:tombi-toml/tombi" }
 twig = { mise = "github:708u/twig" }
 unzip = { scoop = "unzip", apt = "unzip", aur = "unzip" }
-usage = { nix = "usage", mise = "usage" }
-uv = { scoop = "uv", nix = "uv", mise = "uv" }
+usage = { nix = "usage", mise = "github:jdx/usage" }
+uv = { scoop = "uv", nix = "uv", mise = "github:astral-sh/uv" }
 vim = { scoop = "vim", apt = "vim", aur = "vim" }
 wget = { scoop = "wget", apt = "wget", aur = "wget" }
 which = { scoop = "which" }
 wt = { aur = "worktrunk", nix = "worktrunk", mise = "github:max-sixty/worktrunk" }
 yazi = { scoop = "yazi", nix = "yazi", mise = "github:sxyazi/yazi" }
-yt-dlp = { scoop = "yt-dlp", aur = "yt-dlp", nix = "yt-dlp", mise = "yt-dlp" }
+yt-dlp = { scoop = "yt-dlp", aur = "yt-dlp", nix = "yt-dlp", mise = "github:yt-dlp/yt-dlp" }
 zoxide = { aur = "zoxide", nix = "zoxide", scoop = "zoxide", mise = "github:ajeetdsouza/zoxide" }
 zsh = { apt = "zsh", aur = "zsh" }
 
 [dependencies.dev]
-arbitre = { mise = "arbitre" }
+arbitre = { mise = "github:jdx/arbitre" }
 # Bubblewrapでエラーが起こるため、arduino-cliはNixでは使用しない
 arduino-cli = { scoop = "arduino-cli", mise = "github:arduino/arduino-cli" }
 arduino-language-server = { nix = "arduino-language-server", mise = "github:arduino/arduino-language-server" }
-biome = { scoop = "biome", aur = "biome", nix = "biome", mise = "biome" }
+biome = { scoop = "biome", aur = "biome", nix = "biome", mise = "github:biomejs/biome" }
 clang-format = { apt = "clang-format" }
 clang-tidy = { apt = "clang-tidy" }
 clangd = { scoop = "llvm", apt = "clangd" }
 copilot-language-server = { mise = "github:github/copilot-language-server-release" }
 docker-language-server = { aur = "docker-language-server", nix = "docker-language-server", mise = "github:docker/docker-language-server" }
 # Nix では Cabal 依存関係不整合によりビルドが壊れるため、mise を使用
-hadolint = { scoop = "hadolint", mise = "hadolint" }
+hadolint = { scoop = "hadolint", mise = "github:hadolint/hadolint" }
 just-lsp = { nix = "just-lsp", mise = "github:terror/just-lsp" }
 lld = { apt = "lld" }
 lua-language-server = { scoop = "lua-language-server", nix = "lua-language-server", mise = "github:LuaLS/lua-language-server" }
 marksman = { scoop = "marksman", nix = "marksman", mise = "github:artempyanykh/marksman" }
 neocmakelsp = { mise = "github:neocmakelsp/neocmakelsp" }
 protols = { aur = "protols", nix = "protols", mise = "github:coder3101/protols" }
-rumdl = { scoop = "rumdl", aur = "rumdl", nix = "rumdl", mise = "rumdl" }
+rumdl = { scoop = "rumdl", aur = "rumdl", nix = "rumdl", mise = "github:rvben/rumdl" }
 ryl = { mise = "github:owenlamont/ryl" }
 rustowl = { mise = "github:cordx56/rustowl" }
 sccache = { scoop = "sccache", aur = "sccache-bin", nix = "sccache", mise = "github:mozilla/sccache" }
 shellcheck = { scoop = "shellcheck", aur = "shellcheck-bin", nix = "shellcheck", mise = "github:koalaman/shellcheck" }
-shfmt = { scoop = "shfmt", aur = "shfmt", nix = "shfmt", mise = "shfmt" }
+shfmt = { scoop = "shfmt", aur = "shfmt", nix = "shfmt", mise = "github:mvdan/sh" }
 stylua = { scoop = "stylua", aur = "stylua", nix = "stylua", mise = "github:JohnnyMorganz/StyLua" }
 systemd-lsp = { aur = "systemd-lsp", nix = "systemd-lsp", mise = "github:jFryy/systemd-lsp" }
 tree-sitter = { scoop = "tree-sitter", nix = "tree-sitter", mise = "github:tree-sitter/tree-sitter" }
