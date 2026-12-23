@@ -58,3 +58,13 @@ fi
 {{ if lookPath "mise" }}
 {{ includeTemplate "mise_tasks.tmpl" . }}
 {{ end }}
+
+# Reset mouse/focus tracking modes before prompt (e.g., after TUI crash)
+reset_mouse_mode() {
+    printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1004l'
+}
+{{ if eq .shell "zsh" -}}
+precmd_functions+=(reset_mouse_mode)
+{{ else if eq .shell "bash" -}}
+PROMPT_COMMAND="reset_mouse_mode${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+{{ end -}}
