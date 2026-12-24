@@ -1,0 +1,5 @@
+[dependencies.apt]
+ppa = [
+  "ppa:cppiber/hyprland",
+  "ppa:mkasberg/ghostty-ubuntu",
+]
