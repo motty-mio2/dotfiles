@@ -159,9 +159,10 @@ install-ubuntu-hyprland() {
 	hypr_pkgs=($(chezmoi execute-template '{{ range $name, $managers := .dependencies.hyprland -}}{{- get $managers "apt" | printf "%s " -}}{{- end }}'))
 
 	if [ "${#hypr_pkgs[@]}" -gt 0 ]; then
-		sudo apt-get install -qy "${hypr_pkgs[@]}"
+		sudo apt-get install -qy pavucontrol nemo "${hypr_pkgs[@]}"
+	else
+		sudo apt-get install -qy pavucontrol nemo
 	fi
-	pavucontrol nemo
 }
 
 install-base-develop() {

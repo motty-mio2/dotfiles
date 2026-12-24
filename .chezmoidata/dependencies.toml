@@ -155,7 +155,6 @@ Slack = { flatpak = "com.slack.Slack", winget = "9WZDNCRDK3WP" }
 SmoothCSV = { appimage = "github:kohii/smoothcsv3" }
 Vivaldi = { flatpak = "com.vivaldi.Vivaldi", winget = "XP99GVQDX7JPR4" }
 Vcxsrv = { winget = "marha.VcXsrv" }
-Wezterm = { winget = "wez.wezterm.nightly" }
 Zoom = { winget = "XP99J3KP4XZ4VV" }
 
 [dependencies.hyprland]

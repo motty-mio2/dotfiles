@@ -1,7 +1,0 @@
-[terminal]
-{{ if eq .chezmoi.os "windows" }}
-shell = { program = "wsl" }
-{{ else }}
-shell = { program = "{{ joinPath .chezmoi.homeDir `.local/bin/xsh` }}" , args = ["--login"] }
-{{ end }}
-
