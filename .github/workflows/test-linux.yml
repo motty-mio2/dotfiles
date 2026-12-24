@@ -7,14 +7,14 @@ on:
     paths:
       - '.github/workflows/test-linux.yml'
       - '.github/actions/setup-dotfiles/**'
-      - '.chezmoidata/dependencies.toml'
+      - '.chezmoidata/dependencies/common.toml'
   pull_request:
     branches:
       - main
     paths:
       - '.github/workflows/test-linux.yml'
       - '.github/actions/setup-dotfiles/**'
-      - '.chezmoidata/dependencies.toml'
+      - '.chezmoidata/dependencies/common.toml'
 permissions:
   contents: read
 
