@@ -1,0 +1,41 @@
+{{- if and (eq .chezmoi.os "linux") (or (eq .machine_type "laptop") (eq .machine_type "desktop")) -}}
+#!/usr/bin/env bash
+set -eu
+
+if ! command -v flatpak >/dev/null 2>&1 || ! flatpak info it.mijorus.gearlever >/dev/null 2>&1; then
+	exit 0
+fi
+
+src_dir="$HOME/.local/share/appimages"
+state_dir="$HOME/.local/state/chezmoi-appimages"
+stage_dir="$HOME/.cache/gearlever-stage"
+
+if [ ! -d "$src_dir" ]; then
+	exit 0
+fi
+
+mkdir -p "$state_dir" "$stage_dir"
+
+{{- range $name, $managers := .dependencies.desktop }}
+{{- if hasKey $managers "appimage" }}
+src_file="$src_dir/{{ $name | lower }}.appimage"
+stamp_file="$state_dir/{{ $name | lower }}.stamp"
+if [ -x "$src_file" ]; then
+	cur_sig=$(stat -c '%Y:%s' "$src_file")
+	old_sig=""
+	if [ -f "$stamp_file" ]; then
+		old_sig=$(cat "$stamp_file")
+	fi
+	if [ "$cur_sig" != "$old_sig" ]; then
+		stage_file="$stage_dir/{{ $name | lower }}.appimage"
+		ln -f "$src_file" "$stage_file" 2>/dev/null || cp -f "$src_file" "$stage_file"
+		echo "Integrating {{ $name }} with Gear Lever..."
+		if yes | flatpak run it.mijorus.gearlever --integrate "$stage_file"; then
+			printf '%s\n' "$cur_sig" > "$stamp_file"
+		fi
+		rm -f "$stage_file"
+	fi
+fi
+{{- end }}
+{{- end }}
+{{- end -}}

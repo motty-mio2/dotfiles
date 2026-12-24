@@ -139,16 +139,20 @@ typos-lsp = { aur = "typos-lsp-bin", nix = "typos-lsp", mise = "github:tekumara/
 
 [dependencies.desktop]
 ArduinoIDE = { flatpak = "cc.arduino.arduinoide" }
-ArduinoIDE2 = { flatpak = "cc.arduino.IDE2" }
+ArduinoIDE2 = { appimage = "github:arduino/arduino-ide" }
 Bitwarden = { winget = "Bitwarden.Bitwarden", snap = "bitwarden" }
 Chrome = { flatpak = "com.google.Chrome", winget = "Google.Chrome.EXE" }
 Discord = { flatpak = "com.discordapp.Discord", winget = "XPDC2RH70K22MN" }
 Firefox = { flatpak = "org.mozilla.firefox" }
+GearLever = { flatpak = "it.mijorus.gearlever" }
 IPscan = { flatpak = "org.angryip.ipscan" }
 KiCad = { winget = "KiCad.KiCad", flatpak = "org.kicad.KiCad" }
 LibreOffice = { flatpak = "org.libreoffice.LibreOffice" }
 Notion = { winget = "Notion.Notion" }
+Obsidian = { appimage = "github:obsidianmd/obsidian-releases" }
+Orca = { appimage = "github:stablyai/orca" }
 Slack = { flatpak = "com.slack.Slack", winget = "9WZDNCRDK3WP" }
+SmoothCSV = { appimage = "github:kohii/smoothcsv3" }
 Vivaldi = { flatpak = "com.vivaldi.Vivaldi", winget = "XP99GVQDX7JPR4" }
 Vcxsrv = { winget = "marha.VcXsrv" }
 Wezterm = { winget = "wez.wezterm.nightly" }

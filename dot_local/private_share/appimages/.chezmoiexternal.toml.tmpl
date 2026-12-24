@@ -1,0 +1,29 @@
+{{- if and (eq .chezmoi.os "linux") (or (eq .machine_type "laptop") (eq .machine_type "desktop")) -}}
+{{- range $name, $managers := .dependencies.desktop -}}
+{{- if hasKey $managers "appimage" -}}
+{{- $spec := get $managers "appimage" -}}
+{{- $url := "" -}}
+{{- if hasPrefix "github:" $spec -}}
+  {{- $repo := trimPrefix "github:" $spec -}}
+  {{- range (gitHubLatestRelease $repo).Assets -}}
+    {{- $lname := .Name | lower -}}
+    {{- if and (eq $url "") (hasSuffix ".appimage" $lname) -}}
+      {{- $isArm := or (contains "arm64" $lname) (contains "aarch64" $lname) -}}
+      {{- if or (and (eq $.chezmoi.arch "amd64") (not $isArm)) (and (eq $.chezmoi.arch "arm64") $isArm) -}}
+        {{- $url = toString .BrowserDownloadURL -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- $url = $spec -}}
+{{- end -}}
+{{- if ne $url "" }}
+["{{ $name | lower }}.appimage"]
+type = "file"
+executable = true
+refreshPeriod = "168h"
+url = "{{ $url }}"
+{{ end -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
