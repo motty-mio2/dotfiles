@@ -58,7 +58,7 @@ jobs:
             for pkg in $pkgs; do
               if [ -n "$pkg" ]; then
                 echo "Checking Brew: $pkg"
-                brew info "${2:-}" --json "$pkg" > /dev/null || exit 1
+                brew info ${2:+"$2"} --json=v2 "$pkg" > /dev/null || exit 1
               fi
             done
           }

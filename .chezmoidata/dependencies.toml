@@ -140,21 +140,31 @@ typos-lsp = { aur = "typos-lsp-bin", nix = "typos-lsp", mise = "github:tekumara/
 [dependencies.desktop]
 ArduinoIDE = { flatpak = "cc.arduino.arduinoide" }
 ArduinoIDE2 = { appimage = "github:arduino/arduino-ide" }
-Bitwarden = { winget = "Bitwarden.Bitwarden", snap = "bitwarden" }
-Chrome = { flatpak = "com.google.Chrome", winget = "Google.Chrome.EXE" }
-Discord = { flatpak = "com.discordapp.Discord", winget = "XPDC2RH70K22MN" }
-Firefox = { flatpak = "org.mozilla.firefox" }
+AutodeskFusion = { brew = "autodesk-fusion" }
+AzooKey = { brew = "azookey" }
+BambuStudio = { brew = "bambu-studio" }
+Bitwarden = { winget = "Bitwarden.Bitwarden", snap = "bitwarden", mas = 1352778147 }
+Chrome = { flatpak = "com.google.Chrome", winget = "Google.Chrome.EXE", brew = "google-chrome" }
+Discord = { flatpak = "com.discordapp.Discord", winget = "XPDC2RH70K22MN", brew = "discord" }
+Firefox = { flatpak = "org.mozilla.firefox", brew = "firefox" }
 GearLever = { flatpak = "it.mijorus.gearlever" }
+Ghostty = { brew = "ghostty" }
 IPscan = { flatpak = "org.angryip.ipscan" }
-KiCad = { winget = "KiCad.KiCad", flatpak = "org.kicad.KiCad" }
-LibreOffice = { flatpak = "org.libreoffice.LibreOffice" }
+KarabinerElements = { brew = "karabiner-elements" }
+KiCad = { winget = "KiCad.KiCad", flatpak = "org.kicad.KiCad", brew = "kicad" }
+LINE = { mas = 539883307 }
+LibreOffice = { flatpak = "org.libreoffice.LibreOffice", brew = "libreoffice" }
 Notion = { winget = "Notion.Notion" }
-Obsidian = { appimage = "github:obsidianmd/obsidian-releases" }
+Obsidian = { brew = "obsidian", appimage = "github:obsidianmd/obsidian-releases" }
 Orca = { appimage = "github:stablyai/orca" }
-Slack = { flatpak = "com.slack.Slack", winget = "9WZDNCRDK3WP" }
+Raycast = { brew = "raycast" }
+RunCatNeo = { mas = 6757801838 }
+Slack = { flatpak = "com.slack.Slack", winget = "9WZDNCRDK3WP", brew = "slack" }
 SmoothCSV = { appimage = "github:kohii/smoothcsv3" }
-Vivaldi = { flatpak = "com.vivaldi.Vivaldi", winget = "XP99GVQDX7JPR4" }
+VSCode = { brew = "visual-studio-code" }
+Vivaldi = { flatpak = "com.vivaldi.Vivaldi", winget = "XP99GVQDX7JPR4", brew = "vivaldi" }
 Vcxsrv = { winget = "marha.VcXsrv" }
+Zed = { brew = "zed" }
 Zoom = { winget = "XP99J3KP4XZ4VV" }
 
 [dependencies.hyprland]
