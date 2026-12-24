@@ -24,8 +24,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: jdx/mise-action@v5.6.0
-        with:
-          install_args: github:casey/just github:JohnnyMorganz/StyLua
       - name: Do Check
         run: |
           just lua-check

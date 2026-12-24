@@ -25,8 +25,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: jdx/mise-action@v5.6.0
-        with:
-          install_args: github:casey/just github:jdx/arbitre
       - name: Run arbitre
         shell: bash
         run: |
