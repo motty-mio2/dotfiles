@@ -21,28 +21,18 @@
       "mas"
     ];
     casks = [
-      "azookey"
-      "bambu-studio"
-      "ghostty"
-      "zed"
-      "wezterm"
-      "raycast"
-      "visual-studio-code"
-      "autodesk-fusion"
-      "kicad"
-      "vivaldi"
-      "karabiner-elements"
-      "google-chrome"
-      "firefox"
-      "discord"
-      "libreoffice"
-      "obsidian"
-      "slack"
+{{- range $name, $managers := .dependencies.desktop }}
+  {{- if hasKey $managers "brew" }}
+      "{{ get $managers "brew" }}"
+  {{- end }}
+{{- end }}
     ];
     masApps = {
-      Bitwarden = 1352778147;
-      LINE = 539883307;
-      RunCatNeo = 6757801838;
+{{- range $name, $managers := .dependencies.desktop }}
+  {{- if hasKey $managers "mas" }}
+      {{ $name }} = {{ get $managers "mas" }};
+  {{- end }}
+{{- end }}
     };
   };
 
