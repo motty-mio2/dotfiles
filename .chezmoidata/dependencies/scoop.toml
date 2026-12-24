@@ -1,0 +1,6 @@
+[dependencies.scoop.bucket]
+extras = ""
+java = ""
+versions = ""
+nerd-fonts = ""
+motty = "https://github.com/motty-mio2/scoop-bucket"

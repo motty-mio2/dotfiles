@@ -10,6 +10,8 @@ on:
       - 'AGENTS.md'
       - 'doc/**'
       - '.agents/**'
+      - '.github/workflows/check_*.yml'
+      - '.github/arbitre.yaml'
   pull_request:
     branches:
       - main
@@ -19,6 +21,8 @@ on:
       - 'AGENTS.md'
       - 'doc/**'
       - '.agents/**'
+      - '.github/workflows/check_*.yml'
+      - '.github/arbitre.yaml'
 
 permissions:
   contents: read
