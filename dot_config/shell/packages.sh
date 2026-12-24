@@ -55,23 +55,8 @@ is-arch() {
 	[[ -f /etc/os-release ]] && grep -qi '^ID=arch' /etc/os-release
 }
 
-install-docker() {
-	if is-arch; then
-		sudo pacman -Sy --noconfirm --needed docker docker-compose
-	else
-		curl https://get.docker.com | sh
-	fi
-	sudo gpasswd -a "$USER" docker
-}
-
-install-rust() {
-	if is-arch; then
-		sudo pacman -Sy --noconfirm --needed rustup
-		rustup default stable
-		return
-	else
-		curl https://sh.rustup.rs -sSf | sh -s -- -y
-	fi
+is-ubuntu() {
+	[[ -f /etc/os-release ]] && grep -qi '^ID=ubuntu' /etc/os-release
 }
 
 install-rust-tools() {
@@ -80,10 +65,6 @@ install-rust-tools() {
 	if [ "${#components[@]}" -gt 0 ]; then
 		rustup component add "${components[@]}"
 	fi
-}
-
-install-uv() {
-	curl -LsSf https://astral.sh/uv/install.sh | sh
 }
 
 install-uv-tools() {
@@ -205,61 +186,43 @@ install-debian-tools() {
 	packages=($(chezmoi execute-template '{{ range $name, $managers := .dependencies.cli -}}{{- get $managers "apt" | printf "%s " -}}{{- end }}'))
 
 	if [ "${#packages[@]}" -gt 0 ]; then
-		sudo apt-get install -qy build-essential libssl-dev libreadline-dev nemo "${packages[@]}"
-	else
-		sudo apt-get install -qy build-essential libssl-dev libreadline-dev nemo
+		sudo apt-get install -qy "${packages[@]}"
 	fi
 }
 
 install-debian-dev-tools() {
 	sudo apt-get update
-	# shellcheck disable=SC2016
 	# shellcheck disable=SC2016,SC2207
 	deb_dev_pkgs=($(chezmoi execute-template '{{ range $name, $managers := .dependencies.dev -}}{{- get $managers "apt" | printf "%s " -}}{{- end }}'))
 
 	if [ "${#deb_dev_pkgs[@]}" -gt 0 ]; then
-		sudo apt-get install -qy build-essential libssl-dev "${deb_dev_pkgs[@]}"
+		sudo apt-get install -qy build-essential libssl-dev libreadline-dev "${deb_dev_pkgs[@]}"
 	else
-		sudo apt-get install -qy build-essential libssl-dev
+		sudo apt-get install -qy build-essential libssl-dev libreadline-dev
 	fi
 }
 
-install-ubuntu-dev-tools() {
-	sudo apt-get install ca-certificates
+install-ubuntu-desktop() {
+	if ! is-ubuntu; then
+		echo "This function is only for Ubuntu." >&2
+		return 1
+	fi
+
+	sudo apt-get update
+	sudo apt-get install -qy ca-certificates curl gpg software-properties-common
 
 	echo "VSCode"
-	curl https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --yes --dearmor -o /etc/apt/trusted.gpg.d/microsoft.gpg
+	curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --yes --dearmor -o /etc/apt/trusted.gpg.d/microsoft.gpg
 	echo \
-		"deb [arch=amd64 signed-by=/etc/apt/trusted.gpg.d/microsoft.gpg] \
+		"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/trusted.gpg.d/microsoft.gpg] \
 		https://packages.microsoft.com/repos/vscode stable main" |
-		sudo tee /etc/apt/sources.list.d/vscode.list
-
-	# Add the repository to Apt sources:
-	# shellcheck source=/dev/null
-	echo \
-		"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \
-		https://download.docker.com/linux/ubuntu \
-		$(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" |
-		sudo tee /etc/apt/sources.list.d/docker.list >/dev/null
+		sudo tee /etc/apt/sources.list.d/vscode.list >/dev/null
 
 	echo "Ghostty"
 	sudo add-apt-repository -y ppa:mkasberg/ghostty-ubuntu
 
-	echo "Alacritty"
-	sudo add-apt-repository ppa:aslatter/ppa
-
-	echo "Wezterm"
-	curl -fsSL https://apt.fury.io/wez/gpg.key | sudo gpg --yes --dearmor -o /etc/apt/keyrings/wezterm-fury.gpg
-	echo \
-		"deb [signed-by=/etc/apt/keyrings/wezterm-fury.gpg] https://apt.fury.io/wez/ * *" |
-		sudo tee /etc/apt/sources.list.d/wezterm.list >/dev/null
-
 	sudo apt-get update
-	sudo apt-get install code
-	sudo apt-get install flatpak
-	sudo apt-get install ghostty
-	sudo apt-get install alacritty
-	sudo apt-get install wezterm
+	sudo apt-get install -qy code flatpak ghostty
 }
 
 install-nix() {

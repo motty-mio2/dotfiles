@@ -53,3 +53,15 @@
 - **`nix`** をメインにし、Flake（[cli](../dot_local/private_share/nix/cli/) / [dev](../dot_local/private_share/nix/dev/) / [hyprland](../dot_local/private_share/nix/hyprland/)）で `nix profile` 管理します。
 - root 権限が使えない環境や Nix を入れない環境では、プライマリに **`mise`** を選択します。
 - OS 基盤や Hyprland・デスクトップ GUI アプリはディストリビューションに応じて `apt` / `pacman` / `AUR` / `flatpak` を併用します。
+
+## 個別ツールの注意点
+
+### Rust (`rustup` / `rustc`)
+
+- **Arch Linux でのパッケージ選択**: Arch Linux の公式リポジトリにはシステム直の `rust` パッケージとツールチェーンマネージャの `rustup` があり、両者は競合します。`rustup component add`（`install-rust-tools`）やツールチェーン切り替えを使う場合は `rustup` を導入し、`rustup default stable` を実行してください（`rust` パッケージは入れない）。
+- **プロジェクト単位の管理**: 常駐のグローバル `rustup` とは別に、プロジェクトごとの `mise` や `nix`（Flake）で管理する運用も検討対象です。
+
+### Docker
+
+- **導入方法**: Arch Linux は `pacman -S docker docker-compose`、Ubuntu / Debian 系は公式スクリプト（`https://get.docker.com`）等から導入します。
+- **権限設定**: 一般ユーザーで実行するには `sudo gpasswd -a "$USER" docker` で `docker` グループへ追加し、再ログインが必要です。
