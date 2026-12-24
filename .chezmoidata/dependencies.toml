@@ -75,7 +75,7 @@ jq = { scoop = "jq", apt = "jq", aur = "jq", nix = "jq", mise = "github:jqlang/j
 jujutsu = { scoop = "jj", aur = "jujutsu", nix = "jujutsu", mise = "github:jj-vcs/jj" }
 just = { scoop = "just", nix = "just", mise = "github:casey/just" }
 kakehashi = { mise = "github:atusy/kakehashi" }
-kanata = { nix = "kanata", mise = "github:jtroo/kanata" }
+kanata = { scoop = "kanata", aur = "kanata-bin", nix = "kanata" }
 # Nix ではバイナリキャッシュがなくビルドが走るため、mise のみを使用
 keifu = { mise = "github:trasta298/keifu" }
 lazydocker = { scoop = "lazydocker", nix = "lazydocker", mise = "github:jesseduffield/lazydocker" }
