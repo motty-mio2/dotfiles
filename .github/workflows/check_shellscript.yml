@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@v5.6.0
         with:
-          install_args: just shfmt shellcheck
+          install_args: github:casey/just github:mvdan/sh github:koalaman/shellcheck
       - name: Do Check
         run: |
           just shell

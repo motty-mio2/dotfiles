@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@v5.6.0
         with:
-          install_args: just tombi
+          install_args: github:casey/just github:tombi-toml/tombi
       - name: Do Check
         run: |
           just toml-check
