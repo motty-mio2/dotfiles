@@ -151,8 +151,24 @@ install-aur-hyprland-tools() {
 		brightnessctl hyprpolkitagent ulauncher
 }
 
+install-ubuntu-ppa() {
+	if ! is-ubuntu; then
+		echo "This function is only for Ubuntu." >&2
+		return 1
+	fi
+
+	sudo apt-get update
+	sudo apt-get install -qy software-properties-common
+
+	# shellcheck disable=SC2016,SC2207
+	ppas=($(chezmoi execute-template '{{- if hasKey .dependencies "apt" }}{{ .dependencies.apt.ppa | join " " }}{{ end -}}'))
+	for ppa in "${ppas[@]}"; do
+		sudo add-apt-repository -y "$ppa"
+	done
+	sudo apt-get update
+}
+
 install-ubuntu-hyprland() {
-	sudo add-apt-repository ppa:cppiber/hyprland
 	sudo apt-get update
 	# shellcheck disable=SC2016
 	# shellcheck disable=SC2016,SC2207
@@ -210,7 +226,7 @@ install-ubuntu-desktop() {
 	fi
 
 	sudo apt-get update
-	sudo apt-get install -qy ca-certificates curl gpg software-properties-common
+	sudo apt-get install -qy ca-certificates curl gpg
 
 	echo "VSCode"
 	curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --yes --dearmor -o /etc/apt/trusted.gpg.d/microsoft.gpg
@@ -218,9 +234,6 @@ install-ubuntu-desktop() {
 		"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/trusted.gpg.d/microsoft.gpg] \
 		https://packages.microsoft.com/repos/vscode stable main" |
 		sudo tee /etc/apt/sources.list.d/vscode.list >/dev/null
-
-	echo "Ghostty"
-	sudo add-apt-repository -y ppa:mkasberg/ghostty-ubuntu
 
 	sudo apt-get update
 	sudo apt-get install -qy code flatpak ghostty
