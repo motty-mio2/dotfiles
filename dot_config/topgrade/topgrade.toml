@@ -28,7 +28,6 @@
 
 # Disable specific steps - same options as the command line flag
 # disable = ["system", "emacs"]
-disable = ["chezmoi", "containers", "distrobox", "mise", "nix"]
 
 # Run these steps before all others
 # first = ["chezmoi"]
@@ -61,7 +60,7 @@ disable = ["chezmoi", "containers", "distrobox", "mise", "nix"]
 # assume_yes = true
 
 # Whether to ask what to do after a step fails (default: true)
-# ask_retry = true
+ask_retry = false
 
 # Number of times to automatically retry a step when it fails (default: 0)
 # auto_retry = 0
@@ -83,7 +82,7 @@ disable = ["chezmoi", "containers", "distrobox", "mise", "nix"]
 # tmux_session_mode = "attach_if_not_in_session"
 
 # Cleanup temporary or old files (default: false)
-# cleanup = true
+cleanup = true
 
 # Send a notification for every step (default: false)
 # notify_each_step = false
@@ -99,7 +98,23 @@ disable = ["chezmoi", "containers", "distrobox", "mise", "nix"]
 # bashit_branch = "stable"
 
 # Run specific steps - same options as the command line flag
-# only = ["system", "emacs"]
+only = [
+  "brew_cask",
+  "brew_formula",
+  "emacs",
+  "flatpak",
+  "mas",
+  "mise",
+  "microsoft_store",
+  "nix",
+  "pipx",
+  "powershell",
+  "scoop",
+  "snap",
+  "system",
+  "vscode",
+  "wsl_update",
+]
 
 # Whether to self update
 #

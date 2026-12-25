@@ -1,26 +1,11 @@
 #!/usr/bin/env bash
 
-alias aupdate='sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y'
-alias bupdate='brew update && brew upgrade'
-alias dupdate='sudo dnf update -y'
-alias fupdate='sudo flatpak update && sudo flatpak remove --unused'
-# alias mupdate='mise self-update --quiet; mise upgrade --bump; mise cache prune'
-alias pupdate='sudo pacman -Syu'
-alias supdate='sudo snap refresh'
-alias yupdate='yay -Syu'
-alias zupdate='sudo zypper ref && sudo zypper update -y'
 alias rupdate='sudo darwin-rebuild switch --flake $HOME/.local/share/nix/darwin#mac'
 
 mupdate() {
-	header=""
-
-	if [ "$(gh auth status --active --hostname github.com)" ]; then
-		header=" MISE_GITHUB_TOKEN=$(gh auth token)"
-	fi
-
-	eval "$header mise self-update --quiet"
-	eval "$header mise upgrade --bump"
-	eval "$header mise cache prune"
+	mise self-update --quiet
+	mise upgrade --bump
+	mise cache prune
 }
 
 nupdate() {
