@@ -30,7 +30,9 @@ if [ -x "$src_file" ]; then
 		stage_file="$stage_dir/{{ $name | lower }}.appimage"
 		ln -f "$src_file" "$stage_file" 2>/dev/null || cp -f "$src_file" "$stage_file"
 		echo "Integrating {{ $name }} with Gear Lever..."
-		if yes | flatpak run it.mijorus.gearlever --integrate "$stage_file"; then
+		# Gear Lever の --yes は既存バージョン検出時の updating_from 設定をスキップするため、
+		# 対話入力で統合確認(y)と既存置換(r)を渡し、yes コマンドによる無限ループも防ぐ
+		if printf 'y\nr\n' | flatpak run it.mijorus.gearlever --integrate "$stage_file"; then
 			printf '%s\n' "$cur_sig" > "$stamp_file"
 		fi
 		rm -f "$stage_file"
