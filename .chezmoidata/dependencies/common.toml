@@ -86,6 +86,7 @@ opencode = { scoop = "opencode", mise = "github:anomalyco/opencode" }
 ripgrep = { scoop = "ripgrep", apt = "ripgrep", nix = "ripgrep", mise = "github:BurntSushi/ripgrep" }
 starship = { scoop = "starship", aur = "starship", nix = "starship", mise = "github:starship/starship" }
 tombi = { scoop = "tombi", aur = "tombi", nix = "tombi", mise = "github:tombi-toml/tombi" }
+topgrade = { scoop = "topgrade", aur = "topgrade-bin", nix = "topgrade", mise = "github:topgrade-rs/topgrade" }
 twig = { mise = "github:708u/twig" }
 unzip = { scoop = "unzip", apt = "unzip", aur = "unzip" }
 usage = { nix = "usage", mise = "github:jdx/usage" }
