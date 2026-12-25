@@ -40,7 +40,7 @@ gh_extension = [
 
 [dependencies.cli]
 act = { aur = "act", nix = "act", mise = "github:nektos/act" }
-antigravity-cli = { mise = "github:google-antigravity/antigravity-cli" }
+antigravity-cli = { mise = "antigravity-cli" }
 apm = { aur = "apm-bin", mise = "github:microsoft/apm" }
 bat = { scoop = "bat", apt = "bat", aur = "bat", nix = "bat", mise = "github:sharkdp/bat" }
 bw = { scoop = "bitwarden", aur = "bitwarden-cli", nix = "bitwarden-cli", mise = "bitwarden" }
