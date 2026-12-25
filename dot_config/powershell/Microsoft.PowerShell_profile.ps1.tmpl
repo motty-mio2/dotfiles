@@ -8,31 +8,6 @@ $env:MISE_PWSH_CHPWD_WARNING = "0"
 {{ if (lookPath "mise") }}
 if (Get-Command mise -ErrorAction SilentlyContinue) {
     mise activate pwsh --cd $Env:USERPROFILE | Out-String | Invoke-Expression
-
-    if (Get-Command gh -ErrorAction SilentlyContinue) {
-        if (Get-Command mise -CommandType Function -ErrorAction SilentlyContinue) {
-            Copy-Item Function:\mise Function:\_orig_mise
-            function global:mise {
-                if (-not $env:MISE_GITHUB_TOKEN) {
-                    $token = gh auth token 2>$null
-                    if ($LASTEXITCODE -eq 0 -and $token) {
-                        $env:MISE_GITHUB_TOKEN = $token
-                    }
-                }
-                _orig_mise @args
-            }
-        } else {
-            function global:mise {
-                if (-not $env:MISE_GITHUB_TOKEN) {
-                    $token = gh auth token 2>$null
-                    if ($LASTEXITCODE -eq 0 -and $token) {
-                        $env:MISE_GITHUB_TOKEN = $token
-                    }
-                }
-                & (Get-Command -CommandType Application mise) @args
-            }
-        }
-    }
 }
 {{ end }}
 

@@ -1,0 +1,14 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* 現在の ~/.config/mise/conf.d/env.toml が .chezmoi.stdin に渡される。管理する設定だけ上書きし、その他の既存設定は保持する。 */ -}}
+{{- $config := dict -}}
+{{- if .chezmoi.stdin -}}
+{{-   $config = fromToml .chezmoi.stdin -}}
+{{- end -}}
+{{- $fields := bitwardenFields "item" "ae30bcc5-05d5-404c-bcd0-b52b002d7f71" -}}
+{{- $github := (index $fields "GITHUB").value -}}
+{{- $managed := dict "env" (dict
+  "MISE_GITHUB_TOKEN" $github
+  "HOMEBREW_GITHUB_API_TOKEN" $github
+  "NIX_CONFIG" (printf "access-tokens = github.com=%s" $github)
+) -}}
+{{ regexReplaceAll "(?m)^  " (mergeOverwrite $config $managed | toToml) "" -}}
