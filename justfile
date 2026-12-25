@@ -21,10 +21,10 @@ shell-template:
 shell: shell-de-template shell-check shell-template
 
 toml-check:
-    find . \( -name "*.toml" \) -exec tombi lint {} \; -exec tombi format --check {} \;
+    find . -name "*.toml" ! -name "modify_*.toml" -exec tombi lint {} \; -exec tombi format --check {} \;
 
 toml-format:
-    find . \( -name "*.toml" \) -exec tombi lint {} \; -exec tombi format {} \;
+    find . -name "*.toml" ! -name "modify_*.toml" -exec tombi lint {} \; -exec tombi format {} \;
 
 lua-check:
     stylua --check .
