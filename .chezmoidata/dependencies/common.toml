@@ -39,6 +39,7 @@ gh_extension = [
 ]
 
 [dependencies.cli]
+7zip = { scoop = "7zip" }
 act = { aur = "act", nix = "act", mise = "github:nektos/act" }
 antigravity-cli = { mise = "antigravity-cli" }
 apm = { aur = "apm-bin", mise = "github:microsoft/apm" }
@@ -58,6 +59,7 @@ deno = { scoop = "deno", nix = "deno", mise = "github:denoland/deno" }
 distrobox = { aur = "distrobox", nix = "distrobox" }
 eza = { scoop = "eza", nix = "eza", mise = "github:eza-community/eza" }
 fd = { scoop = "fd", apt = "fd-find", aur = "fd", nix = "fd", mise = "github:sharkdp/fd" }
+ffmpeg = { scoop = "ffmpeg" }
 fzf = { scoop = "fzf", apt = "fzf", aur = "fzf", nix = "fzf", mise = "github:junegunn/fzf" }
 gh = { scoop = "gh", aur = "github-cli", nix = "gh", mise = "github:cli/cli" }
 gibo = { scoop = "gibo", aur = "gibo", nix = "gibo", mise = "github:simonwhitaker/gibo" }
@@ -84,6 +86,7 @@ oh-my-posh = { scoop = "oh-my-posh", aur = "oh-my-posh-bin", nix = "oh-my-posh",
 # Nix ではキャッシュ提供前のビルドフォールバックが頻発するため、mise のみを使用
 opencode = { scoop = "opencode", mise = "github:anomalyco/opencode" }
 ripgrep = { scoop = "ripgrep", apt = "ripgrep", nix = "ripgrep", mise = "github:BurntSushi/ripgrep" }
+scoop-search = { scoop = "scoop-search" }
 starship = { scoop = "starship", aur = "starship", nix = "starship", mise = "github:starship/starship" }
 tombi = { scoop = "tombi", aur = "tombi", nix = "tombi", mise = "github:tombi-toml/tombi" }
 topgrade = { scoop = "topgrade", aur = "topgrade-bin", nix = "topgrade", mise = "github:topgrade-rs/topgrade" }
@@ -145,6 +148,7 @@ Chrome = { flatpak = "com.google.Chrome", winget = "Google.Chrome", brew = "goog
 Discord = { flatpak = "com.discordapp.Discord", winget = "XPDC2RH70K22MN", brew = "discord" }
 Firefox = { flatpak = "org.mozilla.firefox", brew = "firefox" }
 GearLever = { flatpak = "it.mijorus.gearlever" }
+GeekUninstaller = { scoop = "geekuninstaller" }
 Ghostty = { brew = "ghostty" }
 IPscan = { flatpak = "org.angryip.ipscan", winget = "angryziber.AngryIPScanner" }
 KarabinerElements = { brew = "karabiner-elements" }
