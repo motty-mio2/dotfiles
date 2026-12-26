@@ -19,6 +19,7 @@ properties:
         ValueData: [{{ $resolved | quote }}]
         ValueType: 'String'
         Ensure: 'Present'
+        Force: true
 {{- end -}}
 {{- range $key, $value := .environment.application_path -}}
 {{-   $resolved := $value -}}
@@ -36,6 +37,7 @@ properties:
         ValueData: [{{ $resolved | quote }}]
         ValueType: 'String'
         Ensure: 'Present'
+        Force: true
 {{- end -}}
 {{- range $key, $value := .environment.application_config -}}
 {{-   if and (ne $key "XDG_SESSION_TYPE") (ne $key "ELECTRON_OZONE_PLATFORM_HINT") }}
@@ -49,6 +51,7 @@ properties:
         ValueData: [{{ $value | quote }}]
         ValueType: 'String'
         Ensure: 'Present'
+        Force: true
 {{-   end -}}
 {{- end }}
 {{- end -}}
