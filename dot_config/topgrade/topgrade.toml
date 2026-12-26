@@ -113,7 +113,6 @@ only = [
   "snap",
   "system",
   "vscode",
-  "winget",
   "wsl_update",
 ]
 
