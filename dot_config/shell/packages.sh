@@ -8,6 +8,22 @@ mupdate() {
 	mise cache prune
 }
 
+# flake の packages.<system>.* を dry-run し、ローカルビルドが必要なら非0を返す
+_nupdate_check_cache() {
+	local flake_dir="$1" system attrs attr out rc=0
+	system="$(nix eval --impure --raw --expr builtins.currentSystem 2>/dev/null)" || return 0
+	attrs="$(nix eval --json "path:$flake_dir#packages.$system" --apply builtins.attrNames 2>/dev/null | jq -r '.[]')" || return 0
+	for attr in $attrs; do
+		out="$(nix build --dry-run "path:$flake_dir#packages.$system.$attr" 2>&1)"
+		if [[ "$out" == *"will be built"* ]]; then
+			echo "❌ キャッシュなし: $attr" >&2
+			echo "$out" | grep -E '^\s+/nix/store/.*\.drv' >&2
+			rc=1
+		fi
+	done
+	return "$rc"
+}
+
 nupdate() {
 	header=""
 	if [ "$(gh auth status --active --hostname github.com 2>/dev/null)" ]; then
@@ -30,7 +46,17 @@ nupdate() {
 		esac
 
 		if [ -n "$flake_dir" ] && [ -f "$flake_dir/flake.nix" ]; then
+			cp "$flake_dir/flake.lock" "$flake_dir/flake.lock.bak" 2>/dev/null
 			eval "$header nix flake update --flake \"$flake_dir\""
+			# 更新後の flake にバイナリキャッシュがない(ローカルビルドが走る)derivation があれば中断してロックを戻す
+			if ! _nupdate_check_cache "$flake_dir"; then
+				if [ -f "$flake_dir/flake.lock.bak" ]; then
+					mv "$flake_dir/flake.lock.bak" "$flake_dir/flake.lock"
+				fi
+				echo "⚠️ $item: キャッシュなしのビルドが必要なため更新を中断し flake.lock を戻しました" >&2
+				continue
+			fi
+			rm -f "$flake_dir/flake.lock.bak"
 		fi
 		eval "$header nix profile upgrade \"$item\""
 	done < <(nix profile list --json | jq -r '(.elements // {}) | to_entries[] | "\(.key)\t\(.value.originalUrl // "")"')
