@@ -1,0 +1,7 @@
+{{ if lookPath "carapace" -}}
+if (Get-Command carapace -ErrorAction SilentlyContinue) {
+{{  output "carapace" "_carapace" "powershell"
+    | replace (lookPath "carapace") "carapace"
+}}
+}
+{{ end -}}

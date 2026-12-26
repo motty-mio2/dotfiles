@@ -1,8 +1,8 @@
-﻿function wget  {
-    wget --hsts-file="$Env:XDG_DATA_HOME/wget-hsts" $args
+﻿function wget {
+    & (Get-Command -CommandType Application wget) --hsts-file="$Env:XDG_DATA_HOME/wget-hsts" @args
 }
 
-function Set-Environemt-Value {
+function Set-Environment-Value {
     param (
         $ENV_NAME,
         $ENV_VALUE
@@ -11,7 +11,7 @@ function Set-Environemt-Value {
     $current_setting = [System.Environment]::GetEnvironmentVariable($ENV_NAME, "User")
 
     # current_setting が設定されていないならば
-    if ($current_setting -eq $null) {
+    if ($null -eq $current_setting) {
         [System.Environment]::SetEnvironmentVariable("$ENV_NAME", "$ENV_VALUE", "User")
     } elseif ($current_setting -ne $ENV_VALUE) {
         # current_setting が設定されている，かつ，設定されている値が $ENV_VALUE でないならば
@@ -25,7 +25,7 @@ function Set-Environemt-Value {
     }
 }
 
-function Set-Environemt-Path {
+function Set-Environment-Path {
     param (
         $ENV_NAME,
         $ENV_VALUE
@@ -33,8 +33,10 @@ function Set-Environemt-Path {
 
     $current_setting = [System.Environment]::GetEnvironmentVariable($ENV_NAME, "User")
 
-    if (($null -eq $current_setting) -Or (-Not $current_setting.Contains( $ENV_VALUE ))) {
-        [System.Environment]::SetEnvironmentVariable("$ENV_NAME", "$ENV_VALUE" + "; " + "$current_setting", "User")
+    if ([string]::IsNullOrEmpty($current_setting)) {
+        [System.Environment]::SetEnvironmentVariable("$ENV_NAME", "$ENV_VALUE", "User")
+    } elseif (-not $current_setting.Contains($ENV_VALUE)) {
+        [System.Environment]::SetEnvironmentVariable("$ENV_NAME", "$ENV_VALUE;$current_setting", "User")
     }
 }
 
@@ -43,19 +45,19 @@ function Set-ESP-IDF-Path {
         $ESP_IDF_PATH = $env:USERPROFILE + "\.espressif"
     )
 
-    Set-Environemt-Value -ENV_NAME "IDF_PATH" -ENV_VALUE "$env:USERPROFILE\esp\esp-idf"
-    Set-Environemt-Value -ENV_NAME "IDF_TOOLS_PATH" -ENV_VALUE "$ESP_IDF_PATH"
+    Set-Environment-Value -ENV_NAME "IDF_PATH" -ENV_VALUE "$env:USERPROFILE\esp\esp-idf"
+    Set-Environment-Value -ENV_NAME "IDF_TOOLS_PATH" -ENV_VALUE "$ESP_IDF_PATH"
 }
 
 function Set-XDG-Directory {
-    Set-Environemt-Value -ENV_NAME "XDG_CONFIG_HOME"    -ENV_VALUE "$env:USERPROFILE\.config"
-    Set-Environemt-Value -ENV_NAME "XDG_DATA_HOME"      -ENV_VALUE "$env:USERPROFILE\.local\share"
-    Set-Environemt-Value -ENV_NAME "XDG_CACHE_HOME"     -ENV_VALUE "$env:USERPROFILE\.cache"
-    Set-Environemt-Value -ENV_NAME "XDG_STATE_HOME"     -ENV_VALUE "$env:USERPROFILE\.local\state"
+    Set-Environment-Value -ENV_NAME "XDG_CONFIG_HOME"    -ENV_VALUE "$env:USERPROFILE\.config"
+    Set-Environment-Value -ENV_NAME "XDG_DATA_HOME"      -ENV_VALUE "$env:USERPROFILE\.local\share"
+    Set-Environment-Value -ENV_NAME "XDG_CACHE_HOME"     -ENV_VALUE "$env:USERPROFILE\.cache"
+    Set-Environment-Value -ENV_NAME "XDG_STATE_HOME"     -ENV_VALUE "$env:USERPROFILE\.local\state"
 }
 
-function Disable-Vispaly-Venv {
-    Set-Environemt-Value -ENV_NAME "VIRTUAL_ENV_DISABLE_PROMPT" -ENV_VALUE "1"
+function Disable-Display-Venv {
+    Set-Environment-Value -ENV_NAME "VIRTUAL_ENV_DISABLE_PROMPT" -ENV_VALUE "1"
 }
 
 function Set-SVLINT-PATH {
@@ -63,7 +65,7 @@ function Set-SVLINT-PATH {
         $SVLINT_CONFIG = $env:USERPROFILE + "\.config\svlint\svlint.toml"
     )
 
-    Set-Environemt-Path -ENV_NAME "SVLINT_CONFIG" -ENV_VALUE $SVLINT_CONFIG
+    Set-Environment-Path -ENV_NAME "SVLINT_CONFIG" -ENV_VALUE $SVLINT_CONFIG
 }
 
 function Install-Scoop {

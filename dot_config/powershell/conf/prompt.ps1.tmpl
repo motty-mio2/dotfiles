@@ -41,11 +41,17 @@ Register-ArgumentCompleter -Native -CommandName winget -ScriptBlock {
 $host.ui.RawUI.WindowTitle = "$env:USERNAME@$env:COMPUTERNAME"
 
 {{ if and (lookPath "starship") }}
-function Invoke-Starship-TransientFunction {
-    &starship module character
-}
+if (Get-Command starship -ErrorAction SilentlyContinue) {
+    function Invoke-Starship-TransientFunction {
+        &starship module character
+    }
+    function Invoke-Starship-PreCommand {
+        [Console]::Write("`e[?1000l`e[?1002l`e[?1003l`e[?1006l`e[?1004l")
+        $host.ui.RawUI.WindowTitle = "$env:USERNAME@$env:COMPUTERNAME"
+    }
 {{  output "starship" "init" "powershell" "--print-full-init"
     | replace (lookPath "starship") "starship"
 }}
-Enable-TransientPrompt
+    Enable-TransientPrompt
+}
 {{ end }}

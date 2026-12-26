@@ -7,19 +7,6 @@ function open ($target = (Get-Location).Path) {
     Start-Process $target
 }
 
-function test-func {
-    Param($id)
-    Write-Host "this comes from test"
-    foreach ($item in $args) {
-        Write-Host $item
-    }
-    write-host $name
-    if ([string]::IsNullorEmpty($id)) {
-        $id = [Guid]::NewGuid().ToString().Substring(0, 8)
-    }
-    Write-Output "$id"
-}
-
 function touch {
     New-Item -type file $args
 }
@@ -65,12 +52,7 @@ function Directory_Break {
         }
     }
 }
-
-function zip {
-    Param($Archive, $Files)
-    Write-Output $Files
-    # 7z.exe a $Archive $Files
-}
+Set-Alias db Directory_Break
 
 function mkcd {
     Param ($dir)
@@ -79,7 +61,6 @@ function mkcd {
         New-Item -ItemType Directory $dir
     }
     Set-Location $dir
-    Set-Alias db Directory_Break
 }
 
 function ln([switch] $s, [string] $filePath, [string] $symlink) {
@@ -104,10 +85,6 @@ function lh {
 }
 
 Set-Alias ll Get-ChildItem
-
-function lx {
-    Get-ChildItem $Args | Where-Object { $_.Name -match '^\.' }
-}
 
 function paste {
     Get-Clipboard
