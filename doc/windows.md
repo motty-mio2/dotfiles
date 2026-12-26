@@ -36,6 +36,12 @@ chezmoi apply -k -x externals
 | `Set-Better-Windows` | UTC ハードウェアクロック、Defender 除外、Windows 24H2 ネイティブ sudo 有効化など `sudo` が必要な `HKLM` 設定のみ |
 | `Reset-Broken-Windows` | `sfc /scannow` と `DISM` 修復 |
 
+## PowerShell モジュール
+
+| 関数 | 内容 |
+| --- | --- |
+| `Install-PowerShell-Modules` | `.chezmoidata/dependencies/common.toml` の `powershell` リストを `Install-Module -Scope CurrentUser -Force` で導入 |
+
 ## Scoop
 
 | 関数 | 内容 |

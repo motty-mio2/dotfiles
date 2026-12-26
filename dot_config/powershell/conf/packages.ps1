@@ -43,6 +43,13 @@ function Install-gh-extension {
     }
 }
 
+function Install-PowerShell-Modules {
+    $modules = (chezmoi execute-template '{{- if hasKey .dependencies "powershell" }}{{ .dependencies.powershell | join " " }}{{ end -}}') -split '\s+' | Where-Object { $_ }
+    foreach ($mod in $modules) {
+        Install-Module -Name $mod -Scope CurrentUser -Force
+    }
+}
+
 function Install-Scoop-Tools {
     $file = Join-Path $Env:USERPROFILE ".config\scoop\cli.json"
     if (Test-Path $file) {

@@ -37,6 +37,11 @@ gh_extension = [
   "orangain/gh-pr-graph",
   "vanilla-bar/gh-issue-graph",
 ]
+powershell = [
+  "posh-git",
+  "PSFzf",
+  "PSWindowsUpdate",
+]
 
 [dependencies.cli]
 7zip = { scoop = "7zip" }
