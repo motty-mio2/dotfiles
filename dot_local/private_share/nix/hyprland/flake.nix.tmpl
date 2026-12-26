@@ -2,7 +2,7 @@
   description = "A very basic flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-{{- .dependencies.nix }}";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixpkgs-{{- .dependencies.nix }}";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
