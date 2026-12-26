@@ -29,15 +29,10 @@ url = "https://github.com/mame/wsl2-ssh-agent/releases/latest/download/wsl2-ssh-
 {{   end }}
 {{ end }}
 
-# Zellij
-{{ if or (eq .chezmoi.os "linux") (eq .chezmoi.os "darwin") (eq .chezmoi.os "windows") }}
-{{  if or (eq .chezmoi.os "linux") (eq .chezmoi.os "darwin") }}
+# Zellij (Windows は scoop で管理)
+{{ if or (eq .chezmoi.os "linux") (eq .chezmoi.os "darwin") }}
 ["zellij"]
 path = "zellij"
-{{  else if eq .chezmoi.os "windows" }}
-["zellij.exe"]
-path = "zellij.exe"
-{{  end }}
 type = "archive-file"
 executable = true
 refreshPeriod = "168h"
@@ -47,7 +42,5 @@ url = "https://github.com/zellij-org/zellij/releases/latest/download/zellij-x86_
 url = "https://github.com/zellij-org/zellij/releases/latest/download/zellij-aarch64-unknown-linux-musl.tar.gz"
 {{  else if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "arm64") }}
 url = "https://github.com/zellij-org/zellij/releases/latest/download/zellij-aarch64-apple-darwin.tar.gz"
-{{  else if and (eq .chezmoi.os "windows") (eq .chezmoi.arch "amd64") }}
-url = "https://github.com/zellij-org/zellij/releases/latest/download/zellij-x86_64-pc-windows-msvc.zip"
 {{  end }}
 {{ end }}

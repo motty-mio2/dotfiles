@@ -100,6 +100,7 @@ which = { scoop = "which" }
 wt = { aur = "worktrunk", nix = "worktrunk", mise = "github:max-sixty/worktrunk" }
 yazi = { scoop = "yazi", nix = "yazi", mise = "github:sxyazi/yazi" }
 yt-dlp = { scoop = "yt-dlp", aur = "yt-dlp", nix = "yt-dlp", mise = "github:yt-dlp/yt-dlp" }
+zellij = { scoop = "zellij" }
 zoxide = { aur = "zoxide", nix = "zoxide", scoop = "zoxide", mise = "github:ajeetdsouza/zoxide" }
 zsh = { apt = "zsh", aur = "zsh" }
 

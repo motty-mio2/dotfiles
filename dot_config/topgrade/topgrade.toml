@@ -113,6 +113,7 @@ only = [
   "snap",
   "system",
   "vscode",
+  "winget",
   "wsl_update",
 ]
 
@@ -309,7 +310,7 @@ only = [
 # Causes Topgrade to rename itself during the run to allow package managers
 # to upgrade it. Use this only if you installed Topgrade by using a package
 # manager such as Scoop or Cargo
-# self_rename = true
+self_rename = true
 
 # Use sudo to elevate privileges for the Windows Package Manager (winget)
 # Only use this option if you want to run the Winget step in sudo-mode.
