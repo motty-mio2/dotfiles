@@ -46,7 +46,8 @@ tools
     .local/share/flatpak
 {{ end }}
 
-{{ if not (env "BW_SESSION") }}
+{{ if or (not (lookPath "bw")) (not (env "BW_SESSION")) }}
+    .config/mise/conf.d/env.toml
     .config/mozc/dict.txt
     .local/bin/git-user
 {{ end }}
