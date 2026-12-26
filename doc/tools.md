@@ -21,7 +21,7 @@
 | AUR (`yay` / `paru`) | x | o | x | o | o | Arch Linux 向け追加パッケージ（[packages.sh](../dot_config/shell/packages.sh)） |
 | flatpak / snap | x | o | x | x | o | Linux のデスクトップアプリ（[dependencies.toml](../.chezmoidata/dependencies.toml)） |
 | scoop | o | x | x | x | o | Windows の CLI・開発ツール・一部 GUI（[scoop/](../dot_config/scoop/)） |
-| winget (DSC) | o | x | x | o | o | Windows の GUI アプリ・レジストリ設定（[winget/](../dot_config/winget/)） |
+| winget (DSC) | o | x | x | o | o | Windows の GUI アプリ・レジストリ設定（[windows/](../dot_config/windows/)） |
 
 ### 言語・エコシステム固有のツール管理
 
@@ -41,7 +41,7 @@
 
 - CLI・開発ツールは **`scoop`**（または `mise`）、GUI アプリや OS 設定は **`winget`（DSC）** をメインにします。
   - Scoop マニフェスト: [cli.json.tmpl](../dot_config/scoop/cli.json.tmpl) / [dev.json.tmpl](../dot_config/scoop/dev.json.tmpl) / [gui.json.tmpl](../dot_config/scoop/gui.json.tmpl)
-  - WinGet DSC: [packages.dsc.yaml.tmpl](../dot_config/winget/packages.dsc.yaml.tmpl) / [registry.dsc.yaml.tmpl](../dot_config/winget/registry.dsc.yaml.tmpl)
+  - WinGet DSC: [packages.dsc.yaml.tmpl](../dot_config/windows/packages.dsc.yaml.tmpl) / [environment.dsc.yaml.tmpl](../dot_config/windows/environment.dsc.yaml.tmpl) / [registry.dsc.yaml.tmpl](../dot_config/windows/registry.dsc.yaml.tmpl)
 
 ### macOS
 

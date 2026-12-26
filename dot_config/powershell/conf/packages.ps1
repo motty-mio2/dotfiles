@@ -75,7 +75,7 @@ function sprune {
 }
 
 function Apply-Windows-Packages {
-    $file = Join-Path $Env:USERPROFILE ".config\winget\packages.dsc.yaml"
+    $file = Join-Path $Env:USERPROFILE ".config\windows\packages.dsc.yaml"
     if (Test-Path $file) {
         winget configure -f $file --accept-configuration-agreements
     } else {
@@ -84,7 +84,7 @@ function Apply-Windows-Packages {
 }
 
 function Apply-Windows-Environment {
-    $file = Join-Path $Env:USERPROFILE ".config\winget\environment.dsc.yaml"
+    $file = Join-Path $Env:USERPROFILE ".config\windows\environment.dsc.yaml"
     if (Test-Path $file) {
         winget configure -f $file --accept-configuration-agreements
     } else {
@@ -93,7 +93,7 @@ function Apply-Windows-Environment {
 }
 
 function Apply-Windows-Registry {
-    $file = Join-Path $Env:USERPROFILE ".config\winget\registry.dsc.yaml"
+    $file = Join-Path $Env:USERPROFILE ".config\windows\registry.dsc.yaml"
     if (Test-Path $file) {
         winget configure -f $file --accept-configuration-agreements
     } else {

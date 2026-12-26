@@ -12,9 +12,9 @@ chezmoi apply -k -x externals
 
 | 関数 | 対象ファイル | 生成元 | 内容 |
 | --- | --- | --- | --- |
-| `Apply-Windows-Packages` | `~/.config/winget/packages.dsc.yaml` | `.chezmoidata/dependencies/common.toml` (`[dependencies.desktop]`) + 基本ツール | GUI アプリ・基本システムツールの一括導入 |
-| `Apply-Windows-Environment` | `~/.config/winget/environment.dsc.yaml` | `.chezmoidata/environment_variables.toml` | ユーザー環境変数（`HKCU\Environment`）の設定。GUI アプリにも反映される（`PATH` は対象外） |
-| `Apply-Windows-Registry` | `~/.config/winget/registry.dsc.yaml` | `dot_config/winget/registry.dsc.yaml.tmpl` | スタートメニュー・タスクバー・エクスプローラー等の `HKCU` レジストリ設定 |
+| `Apply-Windows-Packages` | `~/.config/windows/packages.dsc.yaml` | `.chezmoidata/dependencies/common.toml` (`[dependencies.desktop]`) + 基本ツール | GUI アプリ・基本システムツールの一括導入 |
+| `Apply-Windows-Environment` | `~/.config/windows/environment.dsc.yaml` | `.chezmoidata/environment_variables.toml` | ユーザー環境変数（`HKCU\Environment`）の設定。GUI アプリにも反映される（`PATH` は対象外） |
+| `Apply-Windows-Registry` | `~/.config/windows/registry.dsc.yaml` | `dot_config/windows/registry.dsc.yaml.tmpl` | スタートメニュー・タスクバー・エクスプローラー等の `HKCU` レジストリ設定 |
 
 > [!NOTE]
 > `Apply-Windows-Environment` / `Apply-Windows-Registry` の反映後、起動中のアプリやエクスプローラーには再起動またはサインインし直しが必要な場合があります。

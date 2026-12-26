@@ -12,7 +12,7 @@ on:
       - '.chezmoitemplates/mise_tasks_pwsh.tmpl'
       - 'dot_config/mise/**'
       - 'dot_config/powershell/conf/devenv.ps1'
-      - 'dot_config/winget/**'
+      - 'dot_config/windows/**'
       - 'dot_config/scoop/**'
   pull_request:
     branches:
@@ -25,7 +25,7 @@ on:
       - '.chezmoitemplates/mise_tasks_pwsh.tmpl'
       - 'dot_config/mise/**'
       - 'dot_config/powershell/conf/devenv.ps1'
-      - 'dot_config/winget/**'
+      - 'dot_config/windows/**'
       - 'dot_config/scoop/**'
 permissions:
   contents: read
@@ -107,13 +107,13 @@ jobs:
       - name: Validate WinGet
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force "$HOME\.config\winget"
-          & "$HOME\.local\bin\chezmoi.exe" apply "$HOME\.config\winget\packages.dsc.yaml"
-          & "$HOME\.local\bin\chezmoi.exe" apply "$HOME\.config\winget\environment.dsc.yaml"
-          & "$HOME\.local\bin\chezmoi.exe" apply "$HOME\.config\winget\registry.dsc.yaml"
-          winget configure validate -f "$HOME\.config\winget\packages.dsc.yaml"
-          winget configure validate -f "$HOME\.config\winget\environment.dsc.yaml"
-          winget configure validate -f "$HOME\.config\winget\registry.dsc.yaml"
+          New-Item -ItemType Directory -Force "$HOME\.config\windows"
+          & "$HOME\.local\bin\chezmoi.exe" apply "$HOME\.config\windows\packages.dsc.yaml"
+          & "$HOME\.local\bin\chezmoi.exe" apply "$HOME\.config\windows\environment.dsc.yaml"
+          & "$HOME\.local\bin\chezmoi.exe" apply "$HOME\.config\windows\registry.dsc.yaml"
+          winget configure validate -f "$HOME\.config\windows\packages.dsc.yaml"
+          winget configure validate -f "$HOME\.config\windows\environment.dsc.yaml"
+          winget configure validate -f "$HOME\.config\windows\registry.dsc.yaml"
 
   validate-mise-tasks:
     name: Validate (mise tasks)
