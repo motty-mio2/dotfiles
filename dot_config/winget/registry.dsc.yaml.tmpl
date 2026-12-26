@@ -195,12 +195,12 @@ properties:
 
     - resource: PSDscResources/Registry
       directives:
-        description: 登録されている拡張子は表示しない設定 (元スクリプト準拠)
+        description: 登録されている拡張子を表示する
         allowPrerelease: true
       settings:
         Key: 'HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
         ValueName: 'HideFileExt'
-        ValueData: ['1']
+        ValueData: ['0']
         ValueType: 'Dword'
         Ensure: 'Present'
 
