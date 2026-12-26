@@ -135,31 +135,32 @@ typos-lsp = { aur = "typos-lsp-bin", nix = "typos-lsp", mise = "github:tekumara/
 # verible = { scoop = "verible", nix = "verible" }
 
 [dependencies.desktop]
-ArduinoIDE = { flatpak = "cc.arduino.arduinoide" }
-ArduinoIDE2 = { appimage = "github:arduino/arduino-ide" }
-AutodeskFusion = { brew = "autodesk-fusion" }
+ArduinoIDE = { flatpak = "cc.arduino.arduinoide", scoop = "arduino18" }
+ArduinoIDE2 = { appimage = "github:arduino/arduino-ide", scoop = "arduino" }
+AutodeskFusion = { brew = "autodesk-fusion", winget = "Autodesk.Fusion" }
 AzooKey = { brew = "azookey" }
-BambuStudio = { brew = "bambu-studio" }
+BambuStudio = { brew = "bambu-studio", winget = "Bambulab.Bambustudio" }
 Bitwarden = { winget = "Bitwarden.Bitwarden", snap = "bitwarden", mas = 1352778147 }
-Chrome = { flatpak = "com.google.Chrome", winget = "Google.Chrome.EXE", brew = "google-chrome" }
+Chrome = { flatpak = "com.google.Chrome", winget = "Google.Chrome", brew = "google-chrome" }
 Discord = { flatpak = "com.discordapp.Discord", winget = "XPDC2RH70K22MN", brew = "discord" }
 Firefox = { flatpak = "org.mozilla.firefox", brew = "firefox" }
 GearLever = { flatpak = "it.mijorus.gearlever" }
 Ghostty = { brew = "ghostty" }
-IPscan = { flatpak = "org.angryip.ipscan" }
+IPscan = { flatpak = "org.angryip.ipscan", winget = "angryziber.AngryIPScanner" }
 KarabinerElements = { brew = "karabiner-elements" }
 KiCad = { winget = "KiCad.KiCad", flatpak = "org.kicad.KiCad", brew = "kicad" }
 LINE = { mas = 539883307 }
 LibreOffice = { flatpak = "org.libreoffice.LibreOffice", brew = "libreoffice" }
 Notion = { winget = "Notion.Notion" }
-Obsidian = { brew = "obsidian", appimage = "github:obsidianmd/obsidian-releases" }
-Orca = { appimage = "github:stablyai/orca" }
+Obsidian = { brew = "obsidian", appimage = "github:obsidianmd/obsidian-releases", winget = "Obsidian.Obsidian" }
+Orca = { appimage = "github:stablyai/orca", winget = "StablyAI.Orca" }
 Raycast = { brew = "raycast" }
 RunCatNeo = { mas = 6757801838 }
 Slack = { flatpak = "com.slack.Slack", winget = "9WZDNCRDK3WP", brew = "slack" }
 SmoothCSV = { appimage = "github:kohii/smoothcsv3" }
+VLC = { flatpak = "org.videolan.VLC", winget = "VideoLAN.VLC", brew = "vlc" }
 VSCode = { brew = "visual-studio-code" }
 Vivaldi = { flatpak = "com.vivaldi.Vivaldi", winget = "XP99GVQDX7JPR4", brew = "vivaldi" }
 Vcxsrv = { winget = "marha.VcXsrv" }
-Zed = { brew = "zed" }
+Zed = { brew = "zed", winget = "ZedIndustries.Zed" }
 Zoom = { winget = "XP99J3KP4XZ4VV" }

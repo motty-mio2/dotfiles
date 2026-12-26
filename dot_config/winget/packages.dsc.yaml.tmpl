@@ -6,14 +6,6 @@ properties:
     # --- 基本システムツール ---
     - resource: Microsoft.WinGet.DSC/WinGetPackage
       directives:
-        description: OpenSSH Preview Client
-        allowPrerelease: true
-      settings:
-        id: Microsoft.OpenSSH.Preview
-        source: winget
-
-    - resource: Microsoft.WinGet.DSC/WinGetPackage
-      directives:
         description: Microsoft PowerShell
         allowPrerelease: true
       settings:
@@ -27,14 +19,6 @@ properties:
       settings:
         id: XP89DCGQ3K6VLD
         source: msstore
-
-    - resource: Microsoft.WinGet.DSC/WinGetPackage
-      directives:
-        description: Visual Studio Code
-        allowPrerelease: true
-      settings:
-        id: Microsoft.VisualStudioCode
-        source: winget
 
     # --- dependencies.desktop からの動的生成 ---
 {{- range $name, $managers := .dependencies.desktop }}

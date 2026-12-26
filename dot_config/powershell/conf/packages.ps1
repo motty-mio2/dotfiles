@@ -96,3 +96,11 @@ function Install-Windows-Software {
     Apply-Windows-Packages
 }
 
+function Install-OpenSSH {
+    winget install --id Microsoft.OpenSSH.Preview --source winget --accept-package-agreements --accept-source-agreements --override ADDLOCAL=Client
+}
+
+function Install-VSCode {
+    winget install --id Microsoft.VisualStudioCode --source winget --accept-package-agreements --accept-source-agreements --override "/VERYSILENT /NORESTART /MERGETASKS=!runcode,addcontextmenufiles,addcontextmenufolders,associatewithfiles,addtopath"
+}
+
