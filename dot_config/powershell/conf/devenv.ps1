@@ -40,32 +40,8 @@ function Set-Environment-Path {
     }
 }
 
-function Set-ESP-IDF-Path {
-    param (
-        $ESP_IDF_PATH = $env:USERPROFILE + "\.espressif"
-    )
-
-    Set-Environment-Value -ENV_NAME "IDF_PATH" -ENV_VALUE "$env:USERPROFILE\esp\esp-idf"
-    Set-Environment-Value -ENV_NAME "IDF_TOOLS_PATH" -ENV_VALUE "$ESP_IDF_PATH"
-}
-
-function Set-XDG-Directory {
-    Set-Environment-Value -ENV_NAME "XDG_CONFIG_HOME"    -ENV_VALUE "$env:USERPROFILE\.config"
-    Set-Environment-Value -ENV_NAME "XDG_DATA_HOME"      -ENV_VALUE "$env:USERPROFILE\.local\share"
-    Set-Environment-Value -ENV_NAME "XDG_CACHE_HOME"     -ENV_VALUE "$env:USERPROFILE\.cache"
-    Set-Environment-Value -ENV_NAME "XDG_STATE_HOME"     -ENV_VALUE "$env:USERPROFILE\.local\state"
-}
-
 function Disable-Display-Venv {
     Set-Environment-Value -ENV_NAME "VIRTUAL_ENV_DISABLE_PROMPT" -ENV_VALUE "1"
-}
-
-function Set-SVLINT-PATH {
-    param (
-        $SVLINT_CONFIG = $env:USERPROFILE + "\.config\svlint\svlint.toml"
-    )
-
-    Set-Environment-Path -ENV_NAME "SVLINT_CONFIG" -ENV_VALUE $SVLINT_CONFIG
 }
 
 function Install-Scoop {
