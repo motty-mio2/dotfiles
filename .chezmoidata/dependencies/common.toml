@@ -154,14 +154,16 @@ IPscan = { flatpak = "org.angryip.ipscan", winget = "angryziber.AngryIPScanner" 
 KarabinerElements = { brew = "karabiner-elements" }
 KiCad = { winget = "KiCad.KiCad", flatpak = "org.kicad.KiCad", brew = "kicad" }
 LINE = { mas = 539883307 }
-LibreOffice = { flatpak = "org.libreoffice.LibreOffice", brew = "libreoffice" }
 Notion = { winget = "Notion.Notion" }
 Obsidian = { brew = "obsidian", appimage = "github:obsidianmd/obsidian-releases", winget = "Obsidian.Obsidian" }
 Orca = { appimage = "github:stablyai/orca", winget = "StablyAI.Orca" }
+RaspberryPiImager = { winget = "RaspberryPiFoundation.RaspberryPiImager", flatpak = "org.raspberrypi.rpi-imager", brew = "raspberry-pi-imager" }
 Raycast = { brew = "raycast" }
+Rufus = { winget = "Rufus.Rufus" }
 RunCatNeo = { mas = 6757801838 }
 Slack = { flatpak = "com.slack.Slack", winget = "9WZDNCRDK3WP", brew = "slack" }
 SmoothCSV = { appimage = "github:kohii/smoothcsv3" }
+UniGetUI = { winget = "Devolutions.UniGetUI" }
 VLC = { flatpak = "org.videolan.VLC", winget = "VideoLAN.VLC", brew = "vlc" }
 VSCode = { brew = "visual-studio-code" }
 Vivaldi = { flatpak = "com.vivaldi.Vivaldi", winget = "XP99GVQDX7JPR4", brew = "vivaldi" }
