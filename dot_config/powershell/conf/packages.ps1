@@ -74,7 +74,7 @@ function sprune {
     scoop prune @args
 }
 
-function Apply-Windows-Registry {
+function Apply-Windows-Settings {
     $file = Join-Path $Env:USERPROFILE ".config\winget\registry.dsc.yaml"
     if (Test-Path $file) {
         winget configure -f $file --accept-configuration-agreements

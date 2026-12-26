@@ -155,7 +155,7 @@ function msime {
 }
 
 function Set-Better-Windows {
-    # HKCU 設定は ~/.config/winget/registry.dsc.yaml (Apply-Windows-Registry) に移行済み。
+    # HKCU 設定は ~/.config/winget/registry.dsc.yaml (Apply-Windows-Settings) に移行済み。
     # ここには管理者権限 (HKLM) が必要な項目のみ残す。
     # エクスプローラ周り重い人向け覚書
     # https://forest.watch.impress.co.jp/docs/serial/yajiuma/1523696.html
