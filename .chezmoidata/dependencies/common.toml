@@ -149,7 +149,7 @@ ArduinoIDE2 = { appimage = "github:arduino/arduino-ide", scoop = "arduino" }
 AutodeskFusion = { brew = "autodesk-fusion", winget = "Autodesk.Fusion" }
 AzooKey = { brew = "azookey" }
 BambuStudio = { brew = "bambu-studio", winget = "Bambulab.Bambustudio" }
-Bitwarden = { winget = "Bitwarden.Bitwarden", snap = "bitwarden", mas = 1352778147 }
+Bitwarden = { winget = "9PJSDV0VPK04", snap = "bitwarden", mas = 1352778147 }
 Chrome = { flatpak = "com.google.Chrome", winget = "Google.Chrome", brew = "google-chrome" }
 Discord = { flatpak = "com.discordapp.Discord", winget = "XPDC2RH70K22MN", brew = "discord" }
 Firefox = { flatpak = "org.mozilla.firefox", brew = "firefox" }
