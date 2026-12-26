@@ -1,0 +1,54 @@
+{{- if eq .chezmoi.os "windows" -}}
+# yaml-language-server: $schema=https://aka.ms/configuration-dsc-schema/0.2
+properties:
+  configurationVersion: 0.2.0
+  resources:
+    # --- ユーザー環境変数 (HKCU\Environment, environment_variables.toml から動的生成 / PATH は対象外) ---
+{{- $home := .chezmoi.homeDir -}}
+{{- $xdg := dict -}}
+{{- range $key, $value := .environment.xdg -}}
+{{-   $resolved := ($value | replace "HOME" $home | replace "/" "\\") -}}
+{{-   $_ := set $xdg $key $resolved }}
+    - resource: PSDscResources/Registry
+      directives:
+        description: Set user env {{ $key }}
+        allowPrerelease: true
+      settings:
+        Key: 'HKEY_CURRENT_USER\Environment'
+        ValueName: {{ $key | quote }}
+        ValueData: [{{ $resolved | quote }}]
+        ValueType: 'String'
+        Ensure: 'Present'
+{{- end -}}
+{{- range $key, $value := .environment.application_path -}}
+{{-   $resolved := $value -}}
+{{-   range $xk, $xv := $xdg -}}
+{{-     $resolved = ($resolved | replace $xk $xv) -}}
+{{-   end -}}
+{{-   $resolved = ($resolved | replace "HOME" $home | replace "/" "\\") }}
+    - resource: PSDscResources/Registry
+      directives:
+        description: Set user env {{ $key }}
+        allowPrerelease: true
+      settings:
+        Key: 'HKEY_CURRENT_USER\Environment'
+        ValueName: {{ $key | quote }}
+        ValueData: [{{ $resolved | quote }}]
+        ValueType: 'String'
+        Ensure: 'Present'
+{{- end -}}
+{{- range $key, $value := .environment.application_config -}}
+{{-   if and (ne $key "XDG_SESSION_TYPE") (ne $key "ELECTRON_OZONE_PLATFORM_HINT") }}
+    - resource: PSDscResources/Registry
+      directives:
+        description: Set user env {{ $key }}
+        allowPrerelease: true
+      settings:
+        Key: 'HKEY_CURRENT_USER\Environment'
+        ValueName: {{ $key | quote }}
+        ValueData: [{{ $value | quote }}]
+        ValueType: 'String'
+        Ensure: 'Present'
+{{-   end -}}
+{{- end }}
+{{- end -}}

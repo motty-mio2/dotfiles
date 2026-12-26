@@ -109,8 +109,10 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force "$HOME\.config\winget"
           & "$HOME\.local\bin\chezmoi.exe" apply "$HOME\.config\winget\packages.dsc.yaml"
+          & "$HOME\.local\bin\chezmoi.exe" apply "$HOME\.config\winget\environment.dsc.yaml"
           & "$HOME\.local\bin\chezmoi.exe" apply "$HOME\.config\winget\registry.dsc.yaml"
           winget configure validate -f "$HOME\.config\winget\packages.dsc.yaml"
+          winget configure validate -f "$HOME\.config\winget\environment.dsc.yaml"
           winget configure validate -f "$HOME\.config\winget\registry.dsc.yaml"
 
   validate-mise-tasks:

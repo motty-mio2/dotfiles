@@ -74,15 +74,6 @@ function sprune {
     scoop prune @args
 }
 
-function Apply-Windows-Settings {
-    $file = Join-Path $Env:USERPROFILE ".config\winget\registry.dsc.yaml"
-    if (Test-Path $file) {
-        winget configure -f $file --accept-configuration-agreements
-    } else {
-        Write-Warning "WinGet registry configuration file not found: $file. Run chezmoi apply first."
-    }
-}
-
 function Apply-Windows-Packages {
     $file = Join-Path $Env:USERPROFILE ".config\winget\packages.dsc.yaml"
     if (Test-Path $file) {
@@ -92,8 +83,22 @@ function Apply-Windows-Packages {
     }
 }
 
-function Install-Windows-Software {
-    Apply-Windows-Packages
+function Apply-Windows-Environment {
+    $file = Join-Path $Env:USERPROFILE ".config\winget\environment.dsc.yaml"
+    if (Test-Path $file) {
+        winget configure -f $file --accept-configuration-agreements
+    } else {
+        Write-Warning "WinGet environment configuration file not found: $file. Run chezmoi apply first."
+    }
+}
+
+function Apply-Windows-Registry {
+    $file = Join-Path $Env:USERPROFILE ".config\winget\registry.dsc.yaml"
+    if (Test-Path $file) {
+        winget configure -f $file --accept-configuration-agreements
+    } else {
+        Write-Warning "WinGet registry configuration file not found: $file. Run chezmoi apply first."
+    }
 }
 
 function Install-OpenSSH {
