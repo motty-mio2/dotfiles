@@ -3,6 +3,6 @@
 {{ else if eq .chezmoi.os "darwin" -}}
 {{ include "dot_config/kanata/kanata_mac.kbd" }}
 {{ else if eq .chezmoi.os "windows" -}}
-{{ include "dot_config/kanata/kanata_windows.kbd" }}
+{{ includeTemplate "dot_config/kanata/kanata_windows.kbd" . }}
 {{ end -}}
 

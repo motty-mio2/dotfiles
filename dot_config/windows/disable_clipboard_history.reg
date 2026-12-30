@@ -1,0 +1,5 @@
+Windows Registry Editor Version 5.00
+
+; Disable Windows built-in Clipboard History so Win+V can be delegated to Vicinae via kanata
+[HKEY_CURRENT_USER\Software\Microsoft\Clipboard]
+"EnableClipboardHistory"=dword:00000000

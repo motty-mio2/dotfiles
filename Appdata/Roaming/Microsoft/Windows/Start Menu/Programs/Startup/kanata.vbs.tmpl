@@ -1,4 +1,4 @@
-{{- $kanata := lookPath "kanata" -}}
+{{- $kanata := lookPath "kanata-cmd" | default (lookPath "kanata") -}}
 {{- if and (eq .chezmoi.os "windows") $kanata -}}
 Set WshShell = CreateObject("WScript.Shell")
 WshShell.Run """{{ $kanata | replace "/" "\\" }}"" --cfg ""{{ joinPath .chezmoi.homeDir ".config" "kanata" "kanata.kbd" | replace "/" "\\" }}""", 0, False

@@ -1,24 +1,37 @@
 ;; 0. グローバル設定
 (defcfg
   process-unmapped-keys yes   ;; defsrc で定義しないキーも通す
+  danger-enable-cmd yes       ;; kanata-cmd で Vicinae を直接呼ぶために有効化
 )
 
 ;; 1. 使用キーの定義
 (defsrc
   h    j    k    l
   ncnv
+  lalt v
 )
 
 (deflayer default
   _    _    _    _
   @vim
+  @alt _
 )
 
 (deflayer arrows
   left down up   rght
   _
+  _    _
+)
+
+(deflayer alt-layer
+  _    _    _    _
+  _
+  _    @vclip
 )
 
 (defalias
-  vim (tap-hold-press 200 200 ncnv (layer-toggle arrows))
+  vim   (tap-hold-press 200 200 ncnv (layer-toggle arrows))
+  alt   (multi lalt (layer-while-held alt-layer))
+  ;; f24 を挟むことで、Alt キーを離したときのメニューバーフォーカス誤爆を防ぐ
+  vclip (multi f24 (cmd "{{ joinPath .chezmoi.homeDir "AppData" "Local" "Programs" "Vicinae" "bin" "vicinae.exe" | replace "\\" "/" }}" deeplink "vicinae://launch/clipboard/history"))
 )

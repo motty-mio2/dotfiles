@@ -25,6 +25,7 @@ tools
     .config/nix
     .config/shell
     .config/udev
+    .config/vicinae
     .config/zellij
     .config/zsh
     .local/share/bash-completion
@@ -33,6 +34,7 @@ tools
 
 {{ if ne .chezmoi.os "windows" }}
     .config/chezmoi/setup/run_once_01_setup.ps1
+    .config/windows
     AppData
     Appdata
     Documents
