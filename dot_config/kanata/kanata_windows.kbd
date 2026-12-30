@@ -1,0 +1,24 @@
+;; 0. グローバル設定
+(defcfg
+  process-unmapped-keys yes   ;; defsrc で定義しないキーも通す
+)
+
+;; 1. 使用キーの定義
+(defsrc
+  h    j    k    l
+  ncnv
+)
+
+(deflayer default
+  _    _    _    _
+  @vim
+)
+
+(deflayer arrows
+  left down up   rght
+  _
+)
+
+(defalias
+  vim (tap-hold-press 200 200 ncnv (layer-toggle arrows))
+)

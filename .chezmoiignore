@@ -33,6 +33,7 @@ tools
 
 {{ if ne .chezmoi.os "windows" }}
     .config/chezmoi/setup/run_once_01_setup.ps1
+    AppData
     Appdata
     Documents
     _vimrc

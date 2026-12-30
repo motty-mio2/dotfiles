@@ -1,6 +1,8 @@
 {{ if eq .chezmoi.os "linux" -}}
 {{ include "dot_config/kanata/kanata_linux.kbd" }}
-{{ else if eq .chezmoi.os "darwin" }}
+{{ else if eq .chezmoi.os "darwin" -}}
 {{ include "dot_config/kanata/kanata_mac.kbd" }}
-{{ end }}
+{{ else if eq .chezmoi.os "windows" -}}
+{{ include "dot_config/kanata/kanata_windows.kbd" }}
+{{ end -}}
 
