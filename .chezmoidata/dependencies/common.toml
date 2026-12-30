@@ -160,9 +160,11 @@ IPscan = { flatpak = "org.angryip.ipscan", winget = "angryziber.AngryIPScanner" 
 KarabinerElements = { brew = "karabiner-elements" }
 KiCad = { winget = "KiCad.KiCad", flatpak = "org.kicad.KiCad", brew = "kicad" }
 LINE = { mas = 539883307 }
+Noctty = { winget = "AmanThanvi.noctty" }
 Notion = { winget = "Notion.Notion" }
 Obsidian = { brew = "obsidian", appimage = "github:obsidianmd/obsidian-releases", winget = "Obsidian.Obsidian" }
 Orca = { appimage = "github:stablyai/orca", winget = "StablyAI.Orca" }
+PowerShell = { winget = "Microsoft.PowerShell" }
 RaspberryPiImager = { winget = "RaspberryPiFoundation.RaspberryPiImager", flatpak = "org.raspberrypi.rpi-imager", brew = "raspberry-pi-imager" }
 Raycast = { brew = "raycast" }
 Rufus = { winget = "Rufus.Rufus" }
