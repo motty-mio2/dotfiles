@@ -164,7 +164,6 @@ Notion = { winget = "Notion.Notion" }
 Obsidian = { brew = "obsidian", appimage = "github:obsidianmd/obsidian-releases", winget = "Obsidian.Obsidian" }
 Orca = { appimage = "github:stablyai/orca", winget = "StablyAI.Orca" }
 RaspberryPiImager = { winget = "RaspberryPiFoundation.RaspberryPiImager", flatpak = "org.raspberrypi.rpi-imager", brew = "raspberry-pi-imager" }
-Raycast = { brew = "raycast" }
 Rufus = { winget = "Rufus.Rufus" }
 RunCatNeo = { mas = 6757801838 }
 Slack = { flatpak = "com.slack.Slack", winget = "9WZDNCRDK3WP", brew = "slack" }
@@ -172,7 +171,8 @@ SmoothCSV = { appimage = "github:kohii/smoothcsv3" }
 UniGetUI = { winget = "Devolutions.UniGetUI" }
 VLC = { flatpak = "org.videolan.VLC", winget = "VideoLAN.VLC", brew = "vlc" }
 VSCode = { brew = "visual-studio-code" }
-Vivaldi = { flatpak = "com.vivaldi.Vivaldi", winget = "XP99GVQDX7JPR4", brew = "vivaldi" }
 Vcxsrv = { winget = "marha.VcXsrv" }
+Vicinae = { brew = "vicinae" }
+Vivaldi = { flatpak = "com.vivaldi.Vivaldi", winget = "XP99GVQDX7JPR4", brew = "vivaldi" }
 Zed = { brew = "zed", winget = "ZedIndustries.Zed" }
 Zoom = { winget = "XP99J3KP4XZ4VV" }
