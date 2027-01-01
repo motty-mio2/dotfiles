@@ -28,6 +28,7 @@ tools
     .config/vicinae
     .config/zellij
     .config/zsh
+    .local/bin/xsh
     .local/share/bash-completion
     .local/share/zsh
 {{ end }}

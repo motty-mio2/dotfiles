@@ -13,7 +13,11 @@ confirm-close-surface = false
 gtk-single-instance = false
 
 # --- シェル設定 ---
+{{ if eq .chezmoi.os "windows" -}}
+command = pwsh.exe
+{{ else -}}
 command = {{ joinPath .chezmoi.homeDir ".local/bin/xsh" }} --login
+{{ end -}}
 
 # --- コピー＆ペースト (テキスト選択で自動コピー) ---
 # テキスト選択時にセレクションバッファおよびシステムクリップボードへ自動コピー
